@@ -144,26 +144,45 @@
 	margin: 0;
 	padding: 0;
 	display: flex;
-	flex-direction: column;
-	gap: 16px;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 28px;
 }
 
+/* Destaques em círculo, como os destaques de um perfil do Instagram */
 .home-stat.card {
 	display: flex;
+	flex-direction: column;
 	align-items: center;
-	gap: 18px;
-	padding: 20px 24px;
+	gap: 12px;
+	padding: 0;
+	width: 120px;
+	text-align: center;
+	background: none;
+	border: none;
+	box-shadow: none;
+	overflow: visible;
+}
+
+.home-stat.card::before {
+	display: none;
 }
 
 .home-stat__icon {
 	flex-shrink: 0;
-	font-size: 1.6rem;
-	color: var(--egric-blue-pale);
+	box-sizing: border-box;
+	width: 96px;
+	height: 96px;
+	padding: 26px;
+	border-radius: 50%;
+	background: var(--egric-charcoal-900);
+	border: 3px solid var(--egric-blue-light);
+	color: var(--egric-white);
 }
 
 .home-stat__value {
 	display: block;
-	font-size: 1.2rem;
+	font-size: 1rem;
 	font-weight: 700;
 	color: var(--egric-white);
 }
@@ -175,6 +194,18 @@
 }
 
 /* ---------- Explorar ---------- */
+.home-explore {
+	background: linear-gradient(180deg, var(--egric-charcoal-900) 0%, var(--egric-charcoal-950) 100%);
+}
+
+.home-feature.card {
+	color: rgba(255, 255, 255, 0.87);
+}
+
+.home-feature.card h3 {
+	color: var(--egric-white);
+}
+
 .home-explore__grid {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
