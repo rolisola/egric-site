@@ -8,6 +8,7 @@ import './globals.css';
 import '../components/header/header.css';
 import '../components/contato/contato.css';
 import './home.css';
+import '../components/reveal/reveal.css';
 import './aboutus/aboutus.css';
 import './espeleologia/espeleologia.css';
 import './cartilhas/cartilhas.css';
