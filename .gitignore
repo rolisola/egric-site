@@ -82,3 +82,6 @@ debug/
 *.swo
 *~
 .*.swp
+.vinext/
+.cloudflare/
+next-env.d.ts
