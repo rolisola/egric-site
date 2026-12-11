@@ -318,3 +318,82 @@
 		animation: none;
 	}
 }
+
+/* Novas seções da home: formação, biblioteca, galeria e comissões */
+.home-hero__local {
+	margin: 1.5rem 0 0;
+	font-size: 0.85rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0.8;
+}
+
+.home-section-intro {
+	max-width: 60ch;
+	margin: 0.75rem auto 0;
+	opacity: 0.9;
+}
+
+.home-formacao__grid,
+.home-biblioteca__grid {
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+	margin-top: 2.5rem;
+}
+
+.home-formacao__card,
+.home-biblioteca__card {
+	display: grid;
+	gap: 0.75rem;
+	align-content: start;
+	padding: 1.75rem;
+}
+
+.home-formacao__card h3,
+.home-biblioteca__card h3 {
+	margin: 0;
+}
+
+.home-formacao__card p,
+.home-biblioteca__card p {
+	margin: 0;
+}
+
+.home-biblioteca__acao {
+	display: flex;
+	justify-content: center;
+	margin-top: 2.5rem;
+}
+
+.home-galeria {
+	padding-block: 4rem;
+}
+
+.home-galeria .home-section-header {
+	margin-bottom: 2rem;
+}
+
+.home-comissoes__lista {
+	display: grid;
+	gap: 1.25rem;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	list-style: none;
+	margin: 2.5rem 0 0;
+	padding: 0;
+}
+
+.home-comissoes__item {
+	padding: 1.5rem;
+	text-align: center;
+}
+
+.home-comissoes__item h3 {
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home-hero__actions a {
+		transition: none;
+	}
+}

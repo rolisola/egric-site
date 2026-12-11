@@ -4,7 +4,30 @@ import { FaArrowRight, FaBookOpen, FaGraduationCap, FaMapMarkerAlt, FaCalendarAl
 import { GiCaveEntrance } from 'react-icons/gi';
 import logoBranco from '../../assets/img/logo_atual_branco.png';
 import Contato from '../../components/contato/contato';
+import Galeria3D from '../../components/galeria3d/galeria3d';
+import Reveal from '../../components/reveal/reveal';
 import './home.css';
+
+const cursos = [
+	{
+		etapa: 'Primeiros passos',
+		titulo: 'Introdução à Espeleologia',
+		texto: 'Fundamentos da exploração de cavernas, equipamentos, segurança e práticas de mínimo impacto.',
+	},
+	{
+		etapa: 'Mapeamento',
+		titulo: 'Topografia de Cavernas',
+		texto: 'Medição e documentação de cavidades, com desenho de plantas e perfis.',
+	},
+];
+
+const cartilhas = [
+	{ titulo: 'O que é caverna?', texto: 'Uma introdução às cavidades naturais e a seus ecossistemas.' },
+	{ titulo: 'O que é espeleologia?', texto: 'Como pesquisa, exploração e conservação se encontram.' },
+	{ titulo: 'O que é espeleogênese?', texto: 'O que água, rocha e tempo têm a ver com a formação de cavernas.' },
+];
+
+const comissoes = ['Cursos', 'Educação', 'Marketing', 'Técnica Científica'];
 
 const destaques = [
 	{ icon: <FaCalendarAlt className="home-stat__icon" aria-hidden="true" />, valor: '1979', rotulo: 'Fundado em 05 de maio' },
@@ -46,18 +69,19 @@ const Home = () => {
 					<div className="container home-hero__inner">
 						<div className="home-hero__text">
 							<span className="eyebrow">Espeleo Grupo Rio Claro</span>
-							<h1>Bem-vindo ao <span className="home-hero__accent">EGRIC</span></h1>
+							<h1>Ciência <span className="home-hero__accent">sob a superfície</span>.</h1>
 							<p className="home-hero__subtitle">
-								Explorando e preservando o patrimônio espeleológico brasileiro
+								Explorar cavernas é só o começo. O EGRIC pesquisa, ensina e ajuda a preservar o patrimônio subterrâneo brasileiro.
 							</p>
 							<div className="home-hero__actions">
 								<Link to="/aboutus" className="btn btn-primary">
 									Conheça o EGRIC <FaArrowRight className="icon" aria-hidden="true" />
 								</Link>
-								<Link to="/cartilhas" className="btn btn-secondary">
-									<FaBookOpen className="icon" aria-hidden="true" /> Cartilhas
+								<Link to="/galeria" className="btn btn-secondary">
+									<FaMapMarkerAlt className="icon" aria-hidden="true" /> Explorar a galeria 3D
 								</Link>
 							</div>
+							<p className="home-hero__local">Rio Claro / SP · Desde 1979</p>
 						</div>
 
 						<div className="home-hero__logo">
@@ -121,6 +145,104 @@ const Home = () => {
 					</div>
 				</section>
 
+				{/* Seção Formação */}
+				<section id="formacao" className="section home-formacao">
+					<div className="container">
+						<Reveal className="home-section-header">
+							<span className="eyebrow">Formação</span>
+							<h2>Do primeiro passo ao mapa.</h2>
+							<p className="home-section-intro">
+								Conheça dois cursos apresentados pelo EGRIC. Datas e inscrições são confirmadas com o grupo.
+							</p>
+						</Reveal>
+						<div className="home-formacao__grid">
+							{cursos.map((curso, indice) => (
+								<Reveal key={curso.titulo} className="home-formacao__card card" style={{ '--reveal-atraso': `${indice * 120}ms` }}>
+									<span className="eyebrow">{curso.etapa}</span>
+									<h3>{curso.titulo}</h3>
+									<p>{curso.texto}</p>
+									<Link to="/cursos" className="home-feature__cta">
+										Ver informações dos cursos <FaArrowRight aria-hidden="true" />
+									</Link>
+								</Reveal>
+							))}
+						</div>
+					</div>
+				</section>
+
+				{/* Seção Biblioteca */}
+				<section id="biblioteca" className="section home-biblioteca">
+					<div className="container">
+						<Reveal className="home-section-header">
+							<span className="eyebrow">Biblioteca aberta</span>
+							<h2>Leve a curiosidade adiante.</h2>
+							<p className="home-section-intro">
+								Três leituras da Comissão de Educação para entender melhor o mundo subterrâneo.
+							</p>
+						</Reveal>
+						<div className="home-biblioteca__grid">
+							{cartilhas.map((cartilha, indice) => (
+								<Reveal key={cartilha.titulo} className="home-biblioteca__card card" style={{ '--reveal-atraso': `${indice * 120}ms` }}>
+									<span className="eyebrow">EGRIC / Educação</span>
+									<h3>{cartilha.titulo}</h3>
+									<p>{cartilha.texto}</p>
+								</Reveal>
+							))}
+						</div>
+						<Reveal className="home-biblioteca__acao">
+							<Link to="/cartilhas" className="btn btn-secondary">
+								Consultar cartilhas <FaArrowRight className="icon" aria-hidden="true" />
+							</Link>
+						</Reveal>
+					</div>
+				</section>
+
+				{/* Seção Galeria */}
+				<section id="galeria" className="section home-galeria">
+					<div className="container">
+						<Reveal className="home-section-header">
+							<span className="eyebrow">Galeria 3D</span>
+							<h2>O mundo lá embaixo.</h2>
+							<p className="home-section-intro">
+								Da boca da caverna à vida na escuridão. Deslize, use as setas ou toque na imagem central para ampliar.
+							</p>
+						</Reveal>
+						<Reveal>
+							<Galeria3D />
+						</Reveal>
+						<Reveal className="home-biblioteca__acao">
+							<Link to="/galeria" className="btn btn-secondary">
+								Abrir a galeria completa <FaArrowRight className="icon" aria-hidden="true" />
+							</Link>
+						</Reveal>
+					</div>
+				</section>
+
+				{/* Seção Comissões */}
+				<section id="comissoes" className="section home-comissoes">
+					<div className="container">
+						<Reveal className="home-section-header">
+							<span className="eyebrow">Por dentro do EGRIC</span>
+							<h2>Quem faz o grupo acontecer.</h2>
+							<p className="home-section-intro">
+								Da formação de novos espeleólogos à documentação científica, quatro comissões organizam o trabalho.
+							</p>
+						</Reveal>
+						<ul className="home-comissoes__lista">
+							{comissoes.map((comissao, indice) => (
+								<Reveal as="li" key={comissao} className="home-comissoes__item card" style={{ '--reveal-atraso': `${indice * 100}ms` }}>
+									<h3>{comissao}</h3>
+								</Reveal>
+							))}
+						</ul>
+						<Reveal className="home-biblioteca__acao">
+							<Link to="/comissoes" className="btn btn-secondary">
+								Veja as comissões <FaArrowRight className="icon" aria-hidden="true" />
+							</Link>
+						</Reveal>
+					</div>
+				</section>
+
 				{/* Seção Contato */}
 				<section id="contato" className="section home-contato">
 					<div className="container">
@@ -137,14 +259,6 @@ const Home = () => {
 						</div>
 					</div>
 				</section>
-
-				{/* Seção Galeria
-				<section id="galeria" className="section section-gallery">
-					<div className="container">
-						<h2>Galeria</h2>
-						<p>Explore nossas expedições através de imagens.</p>
-					</div>
-				</section>*/}
 
 			</main>
 		</div>
