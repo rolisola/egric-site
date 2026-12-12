@@ -2,6 +2,13 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { FaArrowRight, FaBookOpen } from 'react-icons/fa';
 import { criarAleatorio, gerarRocha } from '../../shared/caverna';
+import {
+	MORCEGO_CORPO,
+	MORCEGO_ORELHAS,
+	MORCEGO_PENDURADO_CORPO,
+	MORCEGO_PENDURADO_FIOS,
+	MORCEGO_PENDURADO_PES,
+} from '../../shared/morcego';
 import './hero-caverna.css';
 
 const LARGURA = 1440;
@@ -21,7 +28,7 @@ const CAMINHOS = Object.fromEntries(
 	]),
 );
 
-const ESCURO = { fundo: '#14132A', teto_1: '#1C1B3A', teto_2: '#24234A', chao_1: '#1A2142', chao_2: '#1F2B4D' };
+const ESCURO = { fundo: '#03202f', teto_1: '#06314a', teto_2: '#0a3d5a', chao_1: '#084a6e', chao_2: '#0b5b85' };
 const ILUMINADO = {
 	fundo: 'url(#rv-caverna-fundo)',
 	teto_1: 'url(#rv-caverna-teto-1)',
@@ -40,6 +47,43 @@ const desenharCamadas = (cores) => (
 );
 
 const POSICAO_INICIAL = { x: 0.72, y: 0.4 };
+
+/* Morcegos pendurados no teto: acordam quando a lanterna passa perto e voam para longe */
+const POUSOS = [
+	[0.56, 0.09],
+	[0.64, 0.17],
+	[0.72, 0.07],
+	[0.81, 0.15],
+	[0.9, 0.06],
+	[0.95, 0.2],
+	[0.43, 0.05],
+];
+const ATRASOS_BALANCO = POUSOS.map(() => -Math.random() * 6);
+const DISTANCIA_DESPERTAR = 75;
+const TEMPO_ACORDADO_MS = 9000;
+
+const sortearVoo = () => {
+	const angulo = ((-150 + Math.random() * 120) * Math.PI) / 180;
+	return {
+		dx: `${Math.round(Math.cos(angulo) * 420)}px`,
+		dy: `${Math.round(Math.sin(angulo) * 260 + 60)}px`,
+	};
+};
+
+const MorcegoPendurado = () => (
+	<svg className="rv-hero__pouso" viewBox="0 0 22 44" aria-hidden="true">
+		<path d={MORCEGO_PENDURADO_FIOS} fill="none" stroke="currentColor" strokeWidth="1.6" />
+		<path d={MORCEGO_PENDURADO_CORPO} fill="currentColor" />
+		<path d={MORCEGO_PENDURADO_PES} fill="currentColor" />
+	</svg>
+);
+
+const MorcegoVoando = () => (
+	<svg viewBox="0 0 100 50" aria-hidden="true">
+		<path d={MORCEGO_CORPO} fill="currentColor" />
+		<path d={MORCEGO_ORELHAS} fill="currentColor" />
+	</svg>
+);
 
 const HeroCaverna = () => {
 	const heroRef = useRef(null);
@@ -60,9 +104,38 @@ const HeroCaverna = () => {
 		let visivel = true;
 		let quadro = null;
 
+		const morcegos = POUSOS.map(([x, y], indice) => {
+			const elemento = hero.querySelector(`[data-morcego="${indice}"]`);
+			return { elemento, x, y, acordado: false, temporizador: null };
+		});
+
+		const acordar = (morcego) => {
+			if (morcego.acordado || reduzir || !morcego.elemento) return;
+			morcego.acordado = true;
+			const { dx, dy } = sortearVoo();
+			morcego.elemento.style.setProperty('--dx', dx);
+			morcego.elemento.style.setProperty('--dy', dy);
+			morcego.elemento.classList.add('rv-hero__morcego--acordado');
+			morcego.temporizador = setTimeout(() => {
+				morcego.elemento.classList.remove('rv-hero__morcego--acordado');
+				morcego.acordado = false;
+			}, TEMPO_ACORDADO_MS);
+		};
+
+		const verificarMorcegos = () => {
+			const larg = hero.clientWidth;
+			const alt = hero.clientHeight;
+			for (const morcego of morcegos) {
+				const dx = morcego.x * larg - atual.x * larg;
+				const dy = morcego.y * alt + 18 - atual.y * alt;
+				if (dx * dx + dy * dy < DISTANCIA_DESPERTAR * DISTANCIA_DESPERTAR) acordar(morcego);
+			}
+		};
+
 		const aplicar = () => {
 			cave.style.setProperty('--x', `${(atual.x * 100).toFixed(2)}%`);
 			cave.style.setProperty('--y', `${(atual.y * 100).toFixed(2)}%`);
+			verificarMorcegos();
 		};
 
 		const passo = (agora) => {
@@ -133,6 +206,7 @@ const HeroCaverna = () => {
 			hero.removeEventListener('pointerenter', aoEntrar);
 			hero.removeEventListener('pointerleave', aoSair);
 			if (quadro !== null) cancelAnimationFrame(quadro);
+			morcegos.forEach((morcego) => clearTimeout(morcego.temporizador));
 		};
 	}, []);
 
@@ -170,6 +244,23 @@ const HeroCaverna = () => {
 					{desenharCamadas(ILUMINADO)}
 				</svg>
 				<div className="rv-hero__luz" />
+				<div className="rv-hero__morcegos">
+					{POUSOS.map(([x, y], indice) => (
+						<div
+							key={indice}
+							className="rv-hero__morcego"
+							data-morcego={indice}
+							style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
+						>
+							<div className="rv-hero__pouso-caixa" style={{ animationDelay: `${ATRASOS_BALANCO[indice].toFixed(2)}s` }}>
+								<MorcegoPendurado />
+							</div>
+							<div className="rv-hero__voo">
+								<MorcegoVoando />
+							</div>
+						</div>
+					))}
+				</div>
 				<div className="rv-hero__lampada" />
 			</div>
 			<div className="rv-hero__veu" aria-hidden="true" />

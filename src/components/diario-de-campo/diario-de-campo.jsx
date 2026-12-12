@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa';
+import IlustracaoCaverna from './ilustracao-caverna';
 import './diario-de-campo.css';
 
 /*
@@ -21,9 +22,9 @@ const legendaDoRegistro = (registro) => {
 	return `${registro.descricao} Ilustração provisória, a foto entra em breve.`;
 };
 
-const Arte = ({ registro }) => {
+const Arte = ({ registro, indice }) => {
 	if (registro.foto) return <img src={registro.foto} alt={`${registro.titulo}. ${registro.descricao}`} loading="lazy" />;
-	return <span className={`rv-galeria__arte rv-galeria__arte--${registro.cena}`} aria-hidden="true" />;
+	return <IlustracaoCaverna cena={registro.cena} semente={101 + indice * 37} />;
 };
 
 const DiarioDeCampo = () => {
@@ -66,7 +67,7 @@ const DiarioDeCampo = () => {
 							aria-label={`Ampliar: ${registro.titulo}`}
 						>
 							<span className="rv-galeria__midia">
-								<Arte registro={registro} />
+								<Arte registro={registro} indice={indice} />
 							</span>
 							{registro.foto ? null : <span className="rv-galeria__selo">Ilustração</span>}
 							<span className="rv-galeria__legenda">
@@ -89,7 +90,7 @@ const DiarioDeCampo = () => {
 				{registroAberto ? (
 					<div className="rv-caixa__conteudo">
 						<div className="rv-caixa__midia">
-							<Arte registro={registroAberto} />
+							<Arte registro={registroAberto} indice={aberto} />
 						</div>
 						<div className="rv-caixa__barra">
 							<div>
