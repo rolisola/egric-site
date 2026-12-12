@@ -3,21 +3,21 @@
  * Tudo fica dentro de .rv-home, com prefixo rv-, para não interferir nas outras páginas.
  */
 .rv-home {
-	--rv-noite: #14132a;
-	--rv-noite-2: #1e1d3c;
-	--rv-indigo: #6868b0;
-	--rv-indigo-700: #4e4d95;
-	--rv-indigo-900: #2a2860;
-	--rv-ciano: #71c5ea;
-	--rv-ciano-50: #e7f5fc;
-	--rv-grafite: #434240;
-	--rv-grafite-2: #5a5a5c;
-	--rv-nevoa: #ecedf3;
-	--rv-papel: #f8f8fb;
-	--rv-linha: #d5d6e3;
+	--rv-noite: #03202f;
+	--rv-noite-2: #06334a;
+	--rv-indigo: #0098da;
+	--rv-indigo-700: #0079ae;
+	--rv-indigo-900: #003a55;
+	--rv-ciano: #88c0eb;
+	--rv-ciano-50: #dceefa;
+	--rv-grafite: #201e1e;
+	--rv-grafite-2: #4b4b4d;
+	--rv-nevoa: #eef3f7;
+	--rv-papel: #f8fafc;
+	--rv-linha: #c9dcea;
 	--rv-verde: #1e9e5a;
 	--rv-amarelo: #f4c430;
-	--rv-azul: #2c4fa3;
+	--rv-azul: #0098da;
 	--rv-faixa: linear-gradient(90deg, var(--rv-verde) 0 33.4%, var(--rv-amarelo) 33.4% 66.7%, var(--rv-azul) 66.7%);
 	--rv-serif: 'Zilla Slab', Rockwell, 'Roboto Slab', Georgia, serif;
 	--rv-sans: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -157,7 +157,7 @@
 }
 
 .rv-contato {
-	background: linear-gradient(180deg, var(--rv-nevoa), #e3e4ee);
+	background: linear-gradient(180deg, var(--rv-nevoa), #dbe8f1);
 }
 
 .rv-contato__grade {
@@ -186,5 +186,5 @@
 .rv-contato .contato-card.card {
 	background: var(--rv-noite-2);
 	color: #fff;
-	box-shadow: 0 20px 50px rgba(20, 19, 42, 0.25);
+	box-shadow: 0 20px 50px rgba(3, 32, 47, 0.25);
 }

@@ -45,38 +45,13 @@
 	transform: scale(1.04);
 }
 
-/* Arte provisória: gradientes que lembram cada cena (sem foto no repositório ainda) */
-.rv-galeria__arte--vertical {
-	background: linear-gradient(180deg, #1c1b3a 0%, #33466e 60%, #14132a 100%);
-}
-
-.rv-galeria__arte--entrada {
-	background: radial-gradient(circle at 78% 12%, #e7f5fc 0%, #71c5ea66 35%, transparent 70%), linear-gradient(180deg, #1c1b3a, #33466e);
-}
-
-.rv-galeria__arte--mergulho {
-	background: linear-gradient(180deg, #1c1b3a 0%, #1c1b3a 30%, #5dbde5 30.5%, #0b2740 100%);
-}
-
-.rv-galeria__arte--salao {
-	background: linear-gradient(180deg, #1c1b3a 0%, #3b5a86 70%, #14132a 100%);
-}
-
-.rv-galeria__arte--galeria {
-	background: linear-gradient(180deg, #24234a 0%, #3b5a86 80%, #14132a 100%);
-}
-
-.rv-galeria__arte--grupo {
-	background: linear-gradient(180deg, #2a2860 0%, #33466e 70%, #14132a 100%);
-}
-
 .rv-galeria__selo {
 	position: absolute;
 	top: 0.8rem;
 	left: 0.8rem;
 	padding: 0.2rem 0.6rem;
 	border-radius: 999px;
-	background: rgba(20, 19, 42, 0.7);
+	background: rgba(3, 32, 47, 0.7);
 	font-size: 0.78rem;
 	color: #dadaf0;
 }
@@ -85,7 +60,7 @@
 	position: absolute;
 	inset: auto 0 0 0;
 	padding: 2.4rem 1.1rem 1rem;
-	background: linear-gradient(0deg, rgba(14, 13, 32, 0.9), rgba(14, 13, 32, 0));
+	background: linear-gradient(0deg, rgba(3, 25, 38, 0.92), rgba(3, 25, 38, 0));
 	display: flex;
 	flex-direction: column;
 	gap: 0.15rem;
@@ -116,7 +91,7 @@
 }
 
 .rv-caixa::backdrop {
-	background: rgba(10, 9, 24, 0.88);
+	background: rgba(2, 20, 30, 0.88);
 }
 
 .rv-caixa__conteudo {
