@@ -1,0 +1,179 @@
+.rv-expedicoes {
+	background: var(--rv-papel);
+}
+
+.rv-expedicoes__cabecalho {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 1.5rem;
+}
+
+.rv-expedicoes__filtros {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.rv-chip {
+	min-height: 44px;
+	padding: 0.55rem 1.05rem;
+	border-radius: 999px;
+	border: 1.5px solid var(--rv-indigo);
+	background: transparent;
+	color: var(--rv-indigo-900);
+	font: 700 0.95rem/1.2 var(--rv-sans);
+	cursor: pointer;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.rv-chip:hover {
+	background: rgba(104, 104, 176, 0.1);
+}
+
+.rv-chip[aria-pressed='true'] {
+	background: var(--rv-indigo);
+	color: #fff;
+}
+
+.rv-expedicoes__linha {
+	position: relative;
+	margin-top: 3rem;
+}
+
+.rv-expedicoes__lista {
+	list-style: none;
+	margin: 0;
+	padding: 22px 0 1.2rem;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: minmax(270px, 310px);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: thin;
+	scrollbar-color: var(--rv-indigo) transparent;
+	overscroll-behavior-x: contain;
+}
+
+.rv-expedicoes__lista li {
+	position: relative;
+	scroll-snap-align: start;
+	padding: 2.1rem 2rem 0.5rem 0;
+	border-top: 2px dashed var(--rv-indigo);
+}
+
+.rv-expedicoes__no {
+	position: absolute;
+	top: -11px;
+	left: 0;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--rv-papel);
+	border: 3px solid var(--rv-indigo);
+}
+
+.rv-expedicoes__no::after {
+	content: '';
+	position: absolute;
+	inset: 3px;
+	border-radius: 50%;
+	background: var(--rv-ciano);
+}
+
+.rv-expedicoes__lista time {
+	display: block;
+	font: 700 italic 1.15rem/1.2 var(--rv-serif);
+	color: var(--rv-indigo);
+}
+
+.rv-expedicoes__lista h3 {
+	margin: 0.35rem 0 0.6rem;
+	font-size: 1.35rem;
+}
+
+.rv-expedicoes__local {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin: 0 0 0.7rem;
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--rv-grafite-2);
+}
+
+.rv-expedicoes__local svg {
+	width: 16px;
+	height: 16px;
+	color: var(--rv-indigo);
+}
+
+.rv-expedicoes__lista p:last-child {
+	margin: 0;
+	font-size: 1rem;
+}
+
+.rv-expedicoes__navegacao {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	margin-top: 1rem;
+}
+
+.rv-redondo {
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	border: 1.5px solid var(--rv-indigo);
+	background: transparent;
+	color: var(--rv-indigo-900);
+	cursor: pointer;
+	transition: background-color 0.2s;
+}
+
+.rv-redondo:hover {
+	background: rgba(104, 104, 176, 0.12);
+}
+
+.rv-redondo:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+.rv-redondo svg {
+	width: 22px;
+	height: 22px;
+}
+
+.rv-expedicoes__contagem {
+	margin: 0 0 0 auto;
+	font-size: 0.95rem;
+	color: var(--rv-grafite-2);
+}
+
+@media (max-width: 760px) {
+	.rv-expedicoes__lista {
+		grid-auto-flow: row;
+		grid-auto-columns: auto;
+		overflow: visible;
+		padding: 0 0 0 6px;
+	}
+
+	.rv-expedicoes__lista li {
+		border-top: 0;
+		border-left: 2px dashed var(--rv-indigo);
+		padding: 0 0 2.2rem 1.8rem;
+	}
+
+	.rv-expedicoes__no {
+		top: 0;
+		left: -11px;
+	}
+
+	.rv-expedicoes__navegacao .rv-redondo {
+		display: none;
+	}
+}
