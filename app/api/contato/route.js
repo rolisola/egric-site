@@ -50,6 +50,10 @@ function origemPermitida(request) {
 }
 
 function ipDoVisitante(request) {
+	// Cloudflare define cf-connecting-ip e o visitante não consegue forjá-lo; x-forwarded-for pode vir
+	// preenchido pelo próprio cliente, então só é usado quando o cabeçalho acima não existe (ex.: Vercel).
+	const cloudflare = request.headers.get('cf-connecting-ip');
+	if (cloudflare) return cloudflare.trim();
 	const encaminhado = request.headers.get('x-forwarded-for') || '';
 	return encaminhado.split(',')[0].trim() || request.headers.get('x-real-ip') || '';
 }

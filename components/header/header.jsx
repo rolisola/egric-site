@@ -45,7 +45,10 @@ const Header = () => {
 				<button 
 					className={`mobile-menu-toggle ${mobileMenuOpen ? 'active' : ''}`}
 					onClick={toggleMobileMenu}
-					aria-label="Toggle menu"
+					aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
+					aria-expanded={mobileMenuOpen}
+					aria-controls="menu-principal"
+					type="button"
 				>
 					<span></span>
 					<span></span>
@@ -53,7 +56,7 @@ const Header = () => {
 				</button>
 
 				{/* Menu de navegação */}
-				<nav className={`navbar ${mobileMenuOpen ? 'mobile-open' : ''}`}>
+				<nav id="menu-principal" aria-label="Principal" className={`navbar ${mobileMenuOpen ? 'mobile-open' : ''}`}>
 					<Link href="/" className="nav-link" onClick={closeMobileMenu}>INÍCIO</Link>
 					<Link href="/aboutus" className="nav-link" onClick={closeMobileMenu}>EGRIC</Link>
 					<Link href="/espeleologia" className="nav-link" onClick={closeMobileMenu}>ESPELEOLOGIA</Link>
