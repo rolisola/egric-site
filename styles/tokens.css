@@ -1,0 +1,35 @@
+/*
+ * Tokens do visual reimaginado (índigo, ciano e noite), usados pela home e pelas páginas internas.
+ * Ficam em .rv-home e .rv-pagina, com prefixo rv-, para não interferir no resto do site.
+ */
+.rv-home,
+.rv-pagina {
+	--rv-noite: #03202f;
+	--rv-noite-2: #06334a;
+	--rv-indigo: #0098da;
+	--rv-indigo-700: #0079ae;
+	--rv-indigo-900: #003a55;
+	--rv-ciano: #88c0eb;
+	--rv-ciano-50: #dceefa;
+	--rv-grafite: #201e1e;
+	--rv-grafite-2: #4b4b4d;
+	--rv-nevoa: #eef3f7;
+	--rv-papel: #f8fafc;
+	--rv-linha: #c9dcea;
+	--rv-verde: #1e9e5a;
+	--rv-amarelo: #f4c430;
+	--rv-azul: #0098da;
+	--rv-faixa: linear-gradient(90deg, var(--rv-verde) 0 33.4%, var(--rv-amarelo) 33.4% 66.7%, var(--rv-azul) 66.7%);
+	--rv-serif: 'Zilla Slab', Rockwell, 'Roboto Slab', Georgia, serif;
+	--rv-sans: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, sans-serif;
+	--rv-t-md: 1.375rem;
+	--rv-t-hero: clamp(2.5rem, 1.4rem + 4.6vw, 4.6rem);
+	--rv-gutter: clamp(1.25rem, 4vw, 2.5rem);
+
+	font-family: var(--rv-sans);
+	font-size: 1.0625rem;
+	line-height: 1.6;
+	color: var(--rv-grafite);
+	background: var(--rv-papel);
+	-webkit-font-smoothing: antialiased;
+}
