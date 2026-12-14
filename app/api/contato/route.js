@@ -74,7 +74,10 @@ function esperarSegundos(ip) {
 async function turnstileValido(token, ip) {
 	if (typeof token !== 'string' || !token || token.length > 2048) return false;
 
-	const secreta = process.env.TURNSTILE_SECRET_KEY || (emDesenvolvimento ? TURNSTILE_SECRET_TESTE : '');
+	// A chave de teste só entra quando o ambiente é explicitamente "development":
+	// se NODE_ENV vier ausente ou diferente em produção, ela aprovaria qualquer captcha.
+	const emModoDesenvolvimento = process.env.NODE_ENV === 'development';
+	const secreta = process.env.TURNSTILE_SECRET_KEY || (emModoDesenvolvimento ? TURNSTILE_SECRET_TESTE : '');
 	if (!secreta) {
 		console.error('[contato] TURNSTILE_SECRET_KEY não configurada — recusando envio.');
 		return false;
