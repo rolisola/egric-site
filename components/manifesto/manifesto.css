@@ -1,0 +1,39 @@
+.rv-manifesto {
+	position: relative;
+	overflow: hidden;
+	padding-block: clamp(4rem, 8vw, 7.5rem);
+	background: var(--rv-noite);
+	color: #fff;
+}
+
+.rv-manifesto__grade {
+	display: grid;
+	grid-template-columns: 10px 1fr;
+	gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.rv-manifesto__barra {
+	background: var(--rv-faixa);
+	border-radius: 3px;
+}
+
+.rv-manifesto blockquote {
+	margin: 0;
+}
+
+.rv-manifesto blockquote p {
+	font: 700 italic clamp(1.7rem, 1.1rem + 2.6vw, 3rem) / 1.18 var(--rv-serif);
+	max-width: 26ch;
+	color: #fff;
+	margin: 0;
+}
+
+.rv-manifesto figcaption {
+	margin-top: 1.4rem;
+	color: #c5c5dd;
+	font-size: 1rem;
+}
+
+.rv-manifesto figcaption b {
+	color: var(--rv-ciano);
+}
