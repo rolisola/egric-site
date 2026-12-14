@@ -205,7 +205,7 @@ const Contato = () => {
 	const enviando = status === 'enviando';
 
 	return (
-		<form className="contato-card card" onSubmit={enviar} noValidate>
+		<form className="contato-card card" method="post" action="/api/contato" onSubmit={enviar} noValidate>
 			<div className="contato-grid">
 				{campo('nome', 'Nome', { type: 'text', autoComplete: 'name', maxLength: LIMITES.nome.max })}
 				{campo('email', 'E-mail', { type: 'email', autoComplete: 'email', inputMode: 'email', maxLength: LIMITES.email.max })}

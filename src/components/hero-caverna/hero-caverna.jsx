@@ -58,7 +58,9 @@ const POUSOS = [
 	[0.95, 0.2],
 	[0.43, 0.05],
 ];
-const ATRASOS_BALANCO = POUSOS.map(() => -Math.random() * 6);
+// Semente fixa: servidor e navegador precisam gerar os mesmos atrasos (hidratação).
+const sortearAtraso = criarAleatorio(41);
+const ATRASOS_BALANCO = POUSOS.map(() => -sortearAtraso() * 6);
 const DISTANCIA_DESPERTAR = 75;
 const TEMPO_ACORDADO_MS = 9000;
 
