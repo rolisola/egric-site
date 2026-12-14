@@ -91,3 +91,8 @@ debug/
 *.swo
 *~
 .*.swp
+
+# Angular
+/.angular/
+/src/environments/ambiente.gerado.ts
+/server/

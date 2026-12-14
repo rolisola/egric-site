@@ -1,0 +1,19 @@
+/* Estilos globais, na mesma ordem de cascata do site anterior. */
+@import './styles/base.css';
+@import './styles/componentes/header.css';
+@import './styles/fonts.css';
+@import './styles/tokens.css';
+@import './styles/componentes/home.css';
+@import './styles/componentes/hero-caverna.css';
+@import './styles/componentes/quem-somos.css';
+@import './styles/componentes/atuacao.css';
+@import './styles/componentes/expedicoes.css';
+@import './styles/componentes/manifesto.css';
+@import './styles/componentes/diario-de-campo.css';
+@import './styles/componentes/participe.css';
+@import './styles/componentes/canais.css';
+@import './styles/componentes/contato.css';
+@import './styles/componentes/pagina.css';
+@import './styles/componentes/footer.css';
+@import './styles/app.css';
+@import './styles/styles.css';

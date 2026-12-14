@@ -14,7 +14,7 @@
  * Variáveis de ambiente: veja .env.example e a seção "Formulário de contato" do README.
  */
 
-import { LIMITES, TEMPO_MAXIMO_MS, TEMPO_MINIMO_MS, normalizar, validar } from '../../src/shared/contato.js';
+import { LIMITES, TEMPO_MAXIMO_MS, TEMPO_MINIMO_MS, normalizar, validar } from '../../src/app/shared/contato';
 
 const MAX_BYTES = 10 * 1024;
 const LIMITE_ENVIOS = 5;
