@@ -1,45 +1,85 @@
-import React from 'react';
+import Link from 'next/link';
+import { contatoEgric, comissoes, sobre } from '../../content/paginas';
+import { ChamadaContato, PaginaAbertura, Secao } from '../../components/pagina/pagina';
 
 export const metadata = {
 	title: 'Sobre o EGRIC',
-	description: 'Conheça a história do Espeleo Grupo Rio Claro (EGRIC), sociedade civil sem fins lucrativos fundada em 1979 em Rio Claro - SP.',
+	description:
+		'Conheça o Espeleo Grupo Rio Claro (EGRIC), sociedade civil sem fins lucrativos fundada em 1979 em Rio Claro - SP, dedicada ao estudo e à preservação das cavernas.',
 	alternates: { canonical: '/aboutus' },
 };
 
-const AboutUs = () => {
-	return (
-		<div className="App">
-			<div className="main-content">
-				<section id="sobre" className="page-shell aboutus-section">
-					<div className="container">
-						<div className="page-header">
-							<h1>Sobre o EGRIC</h1>
-						</div>
-						<div className="content">
-							<h2>Nossa História</h2>
-							<p>
-								O Espeleo Grupo Rio Claro (EGRIC) é uma sociedade civil sem fins lucrativos, fundada no dia 05 de maio de 1979. Tem por fins o reconhecimento, a pesquisa e a exploração científica das cavidades naturais, bem como a preservação da natureza e do meio ambiente.
-							</p>
+const AboutUs = () => (
+	<div className="App">
+		<div className="page-shell pg">
+			<PaginaAbertura eyebrow={sobre.eyebrow} titulo={sobre.titulo} lead={sobre.lead} />
 
-							{/*<h2>Missão</h2>
-							<p>
-								Nossa missão é desenvolver atividades de exploração e pesquisa em cavernas, promover a educação ambiental e a preservação do patrimônio espeleológico, além de capacitar novos espeleólogos através de cursos e treinamentos.
-							</p>
+			<section className="pg-section container" aria-label="O EGRIC em números">
+				<ul className="pg-numeros">
+					{sobre.numeros.map(({ valor, rotulo }) => (
+						<li key={rotulo}>
+							<strong>{valor}</strong>
+							<span>{rotulo}</span>
+						</li>
+					))}
+				</ul>
+			</section>
 
-							<h2>Valores</h2>
-							<ul>
-								<li>Respeito ao meio ambiente e às cavernas</li>
-								<li>Segurança em todas as atividades</li>
-								<li>Educação e compartilhamento de conhecimento</li>
-								<li>Trabalho em equipe e colaboração</li>
-								<li>Rigor científico nas pesquisas</li>
-							</ul>*/}
-						</div>
+			<Secao id="historia" titulo="Nossa história">
+				<div className="pg-prosa">
+					{sobre.historia.map((paragrafo) => (
+						<p key={paragrafo}>{paragrafo}</p>
+					))}
+				</div>
+			</Secao>
+
+			<Secao id="proposito" titulo="O que nos move" intro="Quatro verbos resumem a razão de existir do grupo.">
+				<ul className="pg-grid">
+					{sobre.pilares.map(({ titulo, texto }) => (
+						<li key={titulo} className="card">
+							<h3>{titulo}</h3>
+							<p>{texto}</p>
+						</li>
+					))}
+				</ul>
+			</Secao>
+
+			<Secao id="organizacao" titulo="Como nos organizamos" intro="O trabalho do grupo é dividido em comissões.">
+				<ul className="pg-grid">
+					{comissoes.map(({ id, nome }) => (
+						<li key={id} className="card card--interactive">
+							<h3>
+								<Link href={`/comissoes#${id}`} className="link-destaque">{nome}</Link>
+							</h3>
+						</li>
+					))}
+				</ul>
+			</Secao>
+
+			<Secao id="onde-estamos" titulo="Onde estamos">
+				<div className="pg-duas-colunas">
+					<div className="pg-prosa">
+						<p>
+							A sede do EGRIC fica em Rio Claro, no interior de São Paulo. Para falar com o grupo, use o formulário do
+							site, o e-mail ou o telefone.
+						</p>
 					</div>
-				</section>
-			</div>
+					<address className="pg-contato-dados">
+						{contatoEgric.endereco.map((linha) => (
+							<span key={linha}>{linha}</span>
+						))}
+						<a href={`mailto:${contatoEgric.email}`}>{contatoEgric.email}</a>
+						<a href={`tel:${contatoEgric.telefoneLink}`}>{contatoEgric.telefone}</a>
+					</address>
+				</div>
+			</Secao>
+
+			<ChamadaContato
+				titulo="Quer conhecer o grupo de perto?"
+				texto="Escreva para o EGRIC e conte o que você procura: curso, expedição, parceria ou só curiosidade."
+			/>
 		</div>
-	);
-}
+	</div>
+);
 
 export default AboutUs;

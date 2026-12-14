@@ -1,0 +1,343 @@
+/*
+ * Páginas internas (Quem somos, Espeleologia, Cursos, Comissões, Galeria).
+ * Segue a linguagem da Home: fundo azul, cartões grafite translúcidos, eyebrow em azul claro.
+ * Todas as classes começam com "pg-" para não colidir com o CSS das outras páginas.
+ * Este arquivo é puro CSS, sem dependência de framework.
+ */
+
+.pg {
+	padding-bottom: 96px;
+}
+
+.pg .container {
+	max-width: 1180px;
+}
+
+.pg h1,
+.pg h2,
+.pg h3,
+.pg strong {
+	color: var(--egric-white);
+}
+
+.pg p,
+.pg li {
+	color: rgba(255, 255, 255, 0.88);
+	line-height: 1.75;
+}
+
+.pg-eyebrow {
+	display: inline-block;
+	margin-bottom: 14px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	text-transform: uppercase;
+	color: var(--egric-blue-pale);
+}
+
+/* ---------- Abertura ---------- */
+.pg-hero {
+	padding-bottom: 56px;
+	max-width: 880px !important;
+}
+
+.pg-hero h1 {
+	margin: 0 0 20px;
+	font-size: clamp(2.4rem, 5vw, 3.8rem);
+	font-weight: 800;
+	line-height: 1.08;
+	letter-spacing: -0.03em;
+}
+
+.pg-lead {
+	margin: 0;
+	font-size: clamp(1.1rem, 2vw, 1.35rem);
+	max-width: 46ch;
+}
+
+/* ---------- Seções ---------- */
+.pg-section {
+	padding-top: 56px;
+}
+
+.pg-section__titulo {
+	margin: 0 0 28px;
+	font-size: clamp(1.6rem, 3vw, 2.2rem);
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.pg-section__intro {
+	max-width: 62ch;
+	margin: -12px 0 28px;
+}
+
+.pg-prosa {
+	max-width: 68ch;
+	font-size: 1.1rem;
+}
+
+.pg-prosa p {
+	margin: 0 0 1.1em;
+}
+
+/* ---------- Grades de cartões ---------- */
+.pg-grid {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.pg-grid--2 {
+	grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+}
+
+.pg-grid .card h3 {
+	margin: 0 0 10px;
+	font-size: 1.25rem;
+}
+
+.pg-grid .card p {
+	margin: 0;
+}
+
+/* ---------- Números ---------- */
+.pg-numeros {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.pg-numeros li {
+	padding: 20px 24px;
+	border-left: 3px solid var(--egric-blue-light);
+	background: rgba(var(--egric-charcoal-rgb), 0.28);
+	border-radius: 0 12px 12px 0;
+}
+
+.pg-numeros strong {
+	display: block;
+	font-size: 1.35rem;
+	line-height: 1.3;
+}
+
+.pg-numeros span {
+	font-size: 0.9rem;
+	color: var(--egric-blue-pale);
+}
+
+/* ---------- Duas colunas ---------- */
+.pg-duas-colunas {
+	display: grid;
+	gap: 48px;
+	grid-template-columns: 1.2fr 0.8fr;
+	align-items: start;
+}
+
+/* ---------- Listas de marcadores ---------- */
+.pg-lista {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pg-lista li {
+	position: relative;
+	padding: 8px 0 8px 28px;
+}
+
+.pg-lista li::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 1.1em;
+	width: 12px;
+	height: 2px;
+	background: var(--egric-blue-light);
+}
+
+.pg-rotulo {
+	margin: 20px 0 4px;
+	font-size: 0.8rem;
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--egric-blue-pale);
+}
+
+/* ---------- Glossário ---------- */
+.pg-glossario {
+	margin: 0;
+	display: grid;
+	gap: 0;
+}
+
+.pg-glossario > div {
+	display: grid;
+	grid-template-columns: minmax(180px, 0.35fr) 1fr;
+	gap: 24px;
+	padding: 22px 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pg-glossario > div:last-child {
+	border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pg-glossario dt {
+	font-weight: 700;
+	font-size: 1.1rem;
+	color: var(--egric-white);
+}
+
+.pg-glossario dd {
+	margin: 0;
+	line-height: 1.75;
+	color: rgba(255, 255, 255, 0.88);
+}
+
+/* ---------- Cartões de curso e comissão ---------- */
+.pg-card-titulo {
+	margin: 0 0 12px;
+	font-size: 1.5rem;
+	line-height: 1.25;
+}
+
+.pg-card-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	margin-top: 20px;
+	font-weight: 600;
+	color: var(--egric-white);
+	border-bottom: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.pg-card-link:hover {
+	border-bottom-color: var(--egric-white);
+}
+
+/* ---------- Chamada final ---------- */
+.pg-cta {
+	margin-top: 72px;
+}
+
+.pg-cta__caixa {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	padding: 40px;
+	border-radius: 20px;
+	background: rgba(var(--egric-charcoal-rgb), 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.pg-cta__caixa h2 {
+	margin: 0 0 8px;
+	font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.pg-cta__caixa p {
+	margin: 0;
+	max-width: 52ch;
+}
+
+.pg-contato-dados {
+	font-style: normal;
+	display: grid;
+	gap: 6px;
+}
+
+.pg-contato-dados a {
+	color: var(--egric-white);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* ---------- Galeria ---------- */
+.pg-aviso {
+	max-width: 70ch;
+	margin: 0 0 40px;
+	padding: 16px 20px;
+	border-radius: 12px;
+	border: 1px dashed rgba(255, 255, 255, 0.4);
+	background: rgba(var(--egric-charcoal-rgb), 0.28);
+	font-size: 0.98rem;
+}
+
+.pg-galeria {
+	columns: 3 280px;
+	column-gap: 20px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.pg-galeria__item {
+	break-inside: avoid;
+	margin: 0 0 20px;
+	border-radius: 16px;
+	overflow: hidden;
+	background: rgba(var(--egric-charcoal-rgb), 0.4);
+	border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.pg-galeria__item img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.pg-galeria__item figcaption {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 12px;
+	padding: 12px 16px;
+	font-size: 0.95rem;
+	color: rgba(255, 255, 255, 0.92);
+}
+
+.pg-galeria__selo {
+	flex: none;
+	font-size: 0.7rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--egric-blue-pale);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 860px) {
+	.pg-duas-colunas {
+		grid-template-columns: 1fr;
+		gap: 32px;
+	}
+
+	.pg-glossario > div {
+		grid-template-columns: 1fr;
+		gap: 6px;
+	}
+
+	.pg-grid--2 {
+		grid-template-columns: 1fr;
+	}
+
+	.pg-cta__caixa {
+		padding: 28px 22px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.pg .card {
+		transition: none;
+	}
+}

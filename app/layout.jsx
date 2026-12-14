@@ -16,6 +16,7 @@ import './cursos/cursos.css';
 import './comissoes/comissoes.css';
 import '../components/underconstruction/underconstruction.css';
 import '../components/footer/footer.css';
+import './paginas.css';
 import './styles.css';
 
 const descricao =
