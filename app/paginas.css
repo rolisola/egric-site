@@ -347,3 +347,8 @@
 	color: var(--egric-white);
 	border-bottom-color: rgba(255, 255, 255, 0.35);
 }
+
+/* O reset de margem dos cartões (.pg-grid .card p) zerava o respiro acima dos rótulos de lista */
+.pg .card .pg-rotulo {
+	margin-top: 20px;
+}
