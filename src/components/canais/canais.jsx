@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FaCopy, FaFacebookF, FaInstagram, FaLink, FaMapMarkerAlt, FaYoutube } from 'react-icons/fa';
 import './canais.css';
 
@@ -14,6 +14,12 @@ const CANAIS = [
 const Canais = () => {
 	const [situacao, setSituacao] = useState('');
 
+	useEffect(() => {
+		if (!situacao) return undefined;
+		const temporizador = setTimeout(() => setSituacao(''), 3500);
+		return () => clearTimeout(temporizador);
+	}, [situacao]);
+
 	const copiarEmail = async () => {
 		try {
 			await navigator.clipboard.writeText(EMAIL);
@@ -21,7 +27,6 @@ const Canais = () => {
 		} catch {
 			setSituacao('Não foi possível copiar. Selecione o endereço acima.');
 		}
-		setTimeout(() => setSituacao(''), 3500);
 	};
 
 	return (
