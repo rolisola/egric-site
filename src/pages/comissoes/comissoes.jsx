@@ -1,82 +1,41 @@
-import React from 'react';
-import './comissoes.css';
+import { Link } from 'react-router-dom';
+import { PaginaCabecalho, PaginaChamada, PaginaSecao } from '../../components/pagina/pagina';
+import { COMISSOES } from '../../content/paginas';
 
-const Comissoes = () => {
-	return (
-		<div className="App">
-			<main className="main-content">
-				{/* Seção Comissões */}
-				<section id="comissoes" className="page-shell comissoes-section">
-					<div className="container">
-						<div className="page-header">
-							<h1>Comissões</h1>
-							<p className="subtitle">Conheça as comissões e grupos de trabalho do EGRIC.</p>
-						</div>
+const Comissoes = () => (
+	<div className="rv-pagina">
+		<PaginaCabecalho {...COMISSOES.cabecalho} />
 
-						<div className="comissoes-grid">
-							<article id="comissao-cursos" className="comissao-card">
-								<h2>Comissão de Cursos</h2>
-								<p>
-									Organiza e executa cursos e treinamentos técnicos do grupo, capacitando
-									novos membros e aprimorando conhecimentos dos espeleólogos.
-								</p>
-								<p>
-									<strong>Atividades:</strong> Planejamento de cursos, seleção de instrutores,
-									organização de material didático, certificação de participantes.
-								</p>
-							</article>
+		<PaginaSecao id="lista-comissoes" titulo="Frentes de trabalho">
+			<ul className="rv-pagina__cartoes">
+				{COMISSOES.lista.map((comissao) => (
+					<li key={comissao.id} id={comissao.id} className="rv-pagina__cartao">
+						<h3>{comissao.titulo}</h3>
+						<p>{comissao.descricao}</p>
+						<p>
+							<strong>Atividades:</strong> {comissao.atividades}
+						</p>
+						{comissao.link ? (
+							<div className="rv-pagina__acoes">
+								<Link className="rv-botao rv-botao--contorno" to={comissao.link.to}>
+									{comissao.link.rotulo}
+								</Link>
+							</div>
+						) : null}
+					</li>
+				))}
+			</ul>
+		</PaginaSecao>
 
-							<article id="comissao-educacao" className="comissao-card">
-								<h2>Comissão de Educação</h2>
-								<p>
-									Responsável pelos materiais educativos do EGRIC, como as{' '}
-									<a href="/cartilhas" className="link-destaque">Cartilhas</a>, promovendo
-									a disseminação de conhecimento sobre espeleologia e conservação.
-								</p>
-								<p>
-									<strong>Atividades:</strong> Produção de cartilhas, palestras educativas,
-									oficinas em escolas, divulgação científica.
-								</p>
-							</article>
-
-							<article id="comissao-marketing" className="comissao-card">
-								<h2>Comissão de Marketing</h2>
-								<p>
-									Cuida da comunicação, identidade visual e divulgação das atividades do
-									EGRIC nas redes sociais e demais canais.
-								</p>
-								<p>
-									<strong>Atividades:</strong> Gestão de redes sociais, design gráfico,
-									fotografia e vídeo, campanhas de divulgação.
-								</p>
-							</article>
-
-							<article id="comissao-tecnica" className="comissao-card">
-								<h2>Comissão Técnica Científica</h2>
-								<p>
-									Desenvolve pesquisas, documentação e padronização técnico-científica das
-									atividades espeleológicas do grupo.
-								</p>
-								<p>
-									<strong>Atividades:</strong> Pesquisa científica, publicação de artigos,
-									padronização de metodologias, banco de dados espeleológicos.
-								</p>
-							</article>
-						</div>
-
-						<div className="comissoes-info">
-							<h2>Faça Parte</h2>
-							<p>
-								Interessado em participar de alguma comissão? Entre em contato conosco
-								através de nossas redes sociais. Buscamos pessoas comprometidas e apaixonadas
-								pela espeleologia!
-							</p>
-						</div>
-					</div>
-				</section>
-			</main>
-		</div>
-	);
-}
+		<section className="rv-secao rv-pagina__secao rv-pagina__secao--clara">
+			<PaginaChamada
+				titulo={COMISSOES.chamada.titulo}
+				texto={COMISSOES.chamada.texto}
+				rotulo={COMISSOES.chamada.rotulo}
+				to={COMISSOES.chamada.to}
+			/>
+		</section>
+	</div>
+);
 
 export default Comissoes;

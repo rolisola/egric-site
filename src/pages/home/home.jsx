@@ -1,58 +1,42 @@
-import React from 'react';
+import Contato from '../../components/contato/contato';
+import HeroCaverna from '../../components/hero-caverna/hero-caverna';
+import QuemSomos from '../../components/quem-somos/quem-somos';
+import Atuacao from '../../components/atuacao/atuacao';
+import Expedicoes from '../../components/expedicoes/expedicoes';
+import Manifesto from '../../components/manifesto/manifesto';
+import DiarioDeCampo from '../../components/diario-de-campo/diario-de-campo';
+import Participe from '../../components/participe/participe';
+import Canais from '../../components/canais/canais';
+import '../../styles/fonts.css';
 import './home.css';
 
 const Home = () => {
 	return (
-		<div className="App">
+		<div className="rv-home">
+			<HeroCaverna />
+			<QuemSomos />
+			<Atuacao />
+			<Expedicoes />
+			<Manifesto />
+			<DiarioDeCampo />
+			<Participe />
 
-			{/* Main Content */}
-			<main className="main-content page-shell home-shell">
-
-				{/* Seção Início */}
-				<section id="inicio" className="section section-home">
-					<div className="container">
-						<div className="page-header">
-							<h1>Bem-vindo ao EGRIC</h1>
-							<p className="subtitle">Explorando e preservando o patrimônio espeleológico brasileiro</p>
-						</div>
-					</div>
-				</section>
-
-				{/* Seção EGRIC */}
-				<section id="egric" className="section section-about">
-					<div className="container">
-						<h2>Sobre o EGRIC</h2>
-						<p>
-							O Espeleo Grupo Rio Claro (EGRIC) é uma sociedade civil sem fins lucrativos. Tem por fins o reconhecimento, a pesquisa e a exploração científica das cavidades naturais, bem como a preservação da natureza e do meio ambiente.
+			<section className="rv-secao rv-contato" id="contato" aria-labelledby="rv-contato-titulo">
+				<div className="rv-wrap rv-contato__grade">
+					<div>
+						<h2 id="rv-contato-titulo">Fale com o EGRIC</h2>
+						<p className="rv-intro">
+							Parcerias, imprensa, pesquisa ou dúvidas sobre como participar: escreva para o grupo ou use o formulário.
 						</p>
-						<p>
-							Fundado no dia 05 de maio de 1979 em Rio Claro - SP, o grupo reúne entusiastas e profissionais comprometidos com a espeleologia brasileira.
-						</p>
+						<Canais />
 					</div>
-				</section>
-
-				{/* Seção Espeleologia */}
-				<section id="espeleologia" className="section">
-					<div className="container">
-						<h2>Espeleologia</h2>
-						<p>
-							A espeleologia é a ciência que estuda as cavernas e demais cavidades naturais subterrâneas, sua formação, composição, morfologia, hidrologia, fauna e flora.
-						</p>
+					<div>
+						<Contato />
 					</div>
-				</section>
-
-				{/* Seção Galeria 
-				<section id="galeria" className="section section-gallery">
-					<div className="container">
-						<h2>Galeria</h2>
-						<p>Explore nossas expedições através de imagens.</p>
-					</div>
-				</section>*/}
-
-			</main>
+				</div>
+			</section>
 		</div>
 	);
-}
-
+};
 
 export default Home;
