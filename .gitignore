@@ -91,3 +91,10 @@ debug/
 *.swo
 *~
 .*.swp
+
+# Next.js / vinext / Cloudflare
+.next
+.vinext
+.cloudflare
+out
+next-env.d.ts

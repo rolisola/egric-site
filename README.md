@@ -1,180 +1,55 @@
-# EGRIC Site
+# EGRIC — site institucional
 
-Site institucional para o EGRIC (Espeleo Grupo Rio Claro) desenvolvido em React + Vite.
+Site do Espeleo Grupo Rio Claro (EGRIC), agora em **Next.js** (App Router) com React 19.
 
-## 🦇 Sobre o Projeto
+## Stack
 
-Site oficial do Espeleo Grupo Rio Claro, uma organização dedicada à exploração, pesquisa e conservação do patrimônio espeleológico brasileiro.
+- Next.js 16 (App Router), React 19, CSS puro (sem framework de CSS)
+- Yarn 4 (`packageManager` no `package.json`)
+- Formulário de contato em `app/api/contato/route.js`, protegido por Cloudflare Turnstile
+- Hospedagem: Cloudflare Workers via [vinext](https://github.com/cloudflare/vinext) (`vite.config.ts`, `cloudflare.config.ts`). O código também roda na Vercel, mas o deploy de produção é na Cloudflare.
 
-## ⚡ Tecnologias
+## Estrutura
 
-Este projeto utiliza:
-
-- **[React](https://react.dev/)** - Biblioteca JavaScript para interfaces
-- **[Vite](https://vite.dev/)** - Build tool ultrarrápido
-- **[React Icons](https://react-icons.github.io/react-icons/)** - Ícones para React
-- **[Yarn](https://yarnpkg.com/)** - Gerenciador de pacotes
-
-## 🚀 Como Executar
-
-### Pré-requisitos
-
-- Node.js 18+
-- Yarn 4+
-
-### Instalação
-
-Clone o repositório:
-```bash
-git clone https://github.com/rolisola/egric-site.git
-cd egric-site
+```
+app/                 rotas (App Router): layout, home, uma pasta por página, api/contato, sitemap, robots
+views/               componentes de página (conteúdo das rotas)
+components/          componentes reutilizáveis (header, footer, contato, seções da home...)
+content/             textos das páginas internos (paginas.js) e diário de campo (diario.js)
+hooks/ shared/       hooks e utilitários de ilustração
+lib/                 regras do formulário de contato (compartilhadas entre navegador e servidor) e URL do site
+styles/              tokens de cor/tipografia e estilos globais
+assets/ public/      imagens, fontes, favicon, manifest
 ```
 
-Instale o Yarn 4+:
-```bash
-corepack enable
-corepack prepare yarn@stable --activate
-```
-Instale as dependências:
+## Rodar localmente
+
 ```bash
 yarn install
+yarn dev        # http://localhost:3000
+yarn build      # build de produção
+yarn start      # serve o build
+yarn lint
 ```
 
-## 📜 Scripts Disponíveis
+No container/CI sem corepack, o Yarn 4 pode ser chamado com
+`npx -y -p @yarnpkg/cli-dist@4.19.0 yarn <comando>`.
 
-No diretório do projeto, você pode executar:
+## Variáveis de ambiente
 
-### `yarn dev`
+Veja `.env.example`. Principais:
 
-Executa o aplicativo em modo de desenvolvimento.\
-Abra [http://localhost:5173](http://localhost:5173) para visualizá-lo no navegador.
+- `NEXT_PUBLIC_SITE_URL`: URL pública (metadata, sitemap, robots).
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` e `TURNSTILE_SECRET_KEY`: Turnstile.
+- `CONTATO_ENVIAR_EMAIL`: `true` para enviar e-mails de verdade (padrão: modo teste, nada é enviado).
+- `RESEND_API_KEY`, `CONTATO_EMAIL_REMETENTE`, `CONTATO_EMAIL_DESTINO`: envio via Resend.
 
-A página recarrega automaticamente quando você faz alterações.\
-Você também verá erros de lint no console.
+**Chaves de teste do Turnstile:** só são usadas com `NODE_ENV=development` (`yarn dev`). Em qualquer outro ambiente, sem `TURNSTILE_SECRET_KEY` o envio do formulário é recusado.
 
-### `yarn build`
+## Formulário de contato
 
-Compila o aplicativo para produção na pasta `build`.\
-Ele agrupa corretamente o React no modo de produção e otimiza a compilação para melhor desempenho.
+Camadas, na ordem: origem permitida, tamanho do corpo, limite de envios por IP (memória da instância), honeypot, tempo mínimo de preenchimento, Turnstile verificado no servidor e validação de todos os campos. O IP vem de `cf-connecting-ip` quando disponível. A limitação por IP em memória não é compartilhada entre instâncias do Worker.
 
-A compilação é minificada e os nomes dos arquivos incluem hashes.\
-Seu aplicativo está pronto para ser implantado!
+## Cartilhas
 
-### `yarn preview`
-
-Visualiza a versão de produção localmente.\
-Execute após `yarn build` para testar a build de produção.
-
-## 🔧 Configuração
-
-### Vite
-
-A configuração do Vite está em `vite.config.js`. Este projeto usa:
-
-- **[@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react)** - Plugin oficial React para Vite
-- **Fast Refresh** - HMR (Hot Module Replacement) instantâneo
-
-### ESLint
-
-A configuração do ESLint está em `eslint.config.js`. Para expandir a configuração, consulte a [documentação do ESLint](https://eslint.org/docs/latest/).
-
-## 🌐 Deploy
-
-### Cloudflare Pages (Recomendado)
-
-Este projeto está configurado para deploy no Cloudflare Pages:
-
-```yaml
-Build command: yarn build
-Build output directory: build
-Node version: 18
-```
-
-## ✉️ Formulário de contato
-
-O card de contato da página inicial (`src/components/contato`) envia para `POST /api/contato`,
-uma [Cloudflare Pages Function](https://developers.cloudflare.com/pages/functions/) em `functions/api/contato.js`.
-As regras de validação ficam em `src/shared/contato.js` e valem para o navegador e para o servidor.
-
-**Proteções:** só aceita POST/JSON vindo do próprio site (header `Origin`), corpo de no máximo 10 KB,
-5 envios por IP por hora, campo *honeypot*, tempo mínimo de preenchimento de 3 s,
-[Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/) verificado no servidor,
-validação e limpeza de todos os campos (incluindo caracteres invisíveis e limite de links) e e-mail só em texto puro.
-
-### Testar localmente
-
-`yarn dev` já executa a função dentro do servidor do Vite, com as chaves de teste do Turnstile.
-Enquanto `CONTATO_ENVIAR_EMAIL` não for `true`, **nenhum e-mail é enviado**: a mensagem aparece no terminal do `yarn dev`.
-
-### Variáveis (Cloudflare Pages → Settings → Variables and Secrets)
-
-Veja `.env.example`. Para testar localmente com outros valores, copie para `.env.local`.
-
-| Variável | Onde | Descrição |
-| --- | --- | --- |
-| `VITE_TURNSTILE_SITE_KEY` | build | Site key do Turnstile |
-| `TURNSTILE_SECRET_KEY` | secret | Secret key do Turnstile (sem ela, o envio é recusado) |
-| `CONTATO_ENVIAR_EMAIL` | variável | `true` para enviar de verdade; qualquer outro valor = modo teste |
-| `RESEND_API_KEY` | secret | Chave da API do [Resend](https://resend.com) |
-| `CONTATO_EMAIL_REMETENTE` | variável | Remetente num domínio verificado no Resend |
-| `CONTATO_EMAIL_DESTINO` | variável | Padrão: `egric.espeleogrupo@gmail.com` |
-| `ALLOWED_ORIGINS` | variável | Opcional, origens aceitas separadas por vírgula |
-
-Para o limite por IP valer entre todos os servidores da Cloudflare, crie um namespace KV e vincule-o
-ao projeto com o nome **`CONTATO_RATE_LIMIT`** (Settings → Bindings). Sem ele, o limite é por instância.
-
-Para testar num deploy de preview, use as [chaves de teste do Turnstile](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)
-(`1x00000000000000000000AA` / `1x0000000000000000000000000000000AA`).
-
-### Outras Plataformas
-
-O projeto também pode ser hospedado em:
-
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
-- [GitHub Pages](https://pages.github.com/)
-
-## 📚 Saiba Mais
-
-Para aprender mais sobre as tecnologias utilizadas:
-
-- [Documentação do Vite](https://vite.dev/guide/)
-- [Documentação do React](https://react.dev/)
-- [Guia de Deploy do Vite](https://vite.dev/guide/static-deploy.html)
-
-### Progressive Web App (PWA)
-
-Este projeto inclui um `manifest.json` para funcionalidades PWA básicas.\
-Para recursos avançados de PWA, consulte o plugin [vite-plugin-pwa](https://vite-pwa-org.netlify.app/).
-
-### Estrutura do Projeto
-
-```txt
-egric-site/
-├── public/              # Arquivos estáticos
-│   ├── manifest.json
-│   └── favicon.ico
-├── src/                 # Código-fonte
-│   ├── components/      # Componentes React
-│   │   ├── Header/
-│   │   └── Footer/
-│   ├── pages/          # Páginas
-│   ├── assets/         # Imagens e recursos
-│   ├── App.js          # Componente principal
-│   └── index.js        # Ponto de entrada
-├── index.html          # Template HTML
-├── vite.config.js      # Configuração do Vite
-└── package.json        # Dependências
-```
-
-## 🤝 Contribuindo
-
-Contribuições são bem-vindas! Sinta-se à vontade para abrir issues e pull requests.
-
-## 📄 Licença
-
-Este projeto pertence ao EGRIC - Espeleo Grupo Rio Claro.
-
----
-
-**Desenvolvido com ♥ para a comunidade espeleológica brasileira** 🦇
+Os PDFs em `public/cartilhas/` ficam fora do git (ver `.gitignore`).
