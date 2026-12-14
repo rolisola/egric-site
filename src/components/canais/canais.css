@@ -1,0 +1,85 @@
+.rv-canais__email {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.8rem;
+	margin: 1.8rem 0 0.5rem;
+}
+
+.rv-canais__email a {
+	font: 600 clamp(1.15rem, 0.9rem + 1.1vw, 1.6rem) / 1.2 var(--rv-serif);
+	color: var(--rv-indigo-900);
+	word-break: break-all;
+}
+
+.rv-canais__situacao {
+	min-height: 1.5em;
+	margin: 0;
+	font-size: 0.95rem;
+	color: var(--rv-verde);
+	font-weight: 700;
+}
+
+.rv-canais__endereco {
+	margin-top: 2rem;
+	display: flex;
+	gap: 0.8rem;
+	align-items: flex-start;
+	font-size: 1rem;
+}
+
+.rv-canais__endereco svg {
+	width: 24px;
+	height: 24px;
+	flex: none;
+	margin-top: 0.15rem;
+	color: var(--rv-indigo);
+}
+
+.rv-canais__lista {
+	list-style: none;
+	margin: 2rem 0 0;
+	padding: 0;
+	display: grid;
+	gap: 0.6rem;
+}
+
+.rv-canais__lista a {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 1rem 1.2rem;
+	border-radius: 12px;
+	background: #fff;
+	border: 1px solid var(--rv-linha);
+	text-decoration: none;
+	color: var(--rv-grafite);
+	transition: border-color 0.2s, transform 0.15s;
+}
+
+.rv-canais__lista a:hover {
+	border-color: var(--rv-indigo);
+	color: var(--rv-grafite);
+}
+
+.rv-canais__lista a:active {
+	transform: scale(0.99);
+}
+
+.rv-canais__lista svg {
+	width: 26px;
+	height: 26px;
+	flex: none;
+	color: var(--rv-indigo);
+}
+
+.rv-canais__lista b {
+	display: block;
+	color: var(--rv-indigo-900);
+	font-size: 1.05rem;
+}
+
+.rv-canais__lista span {
+	font-size: 0.92rem;
+	color: var(--rv-grafite-2);
+}
