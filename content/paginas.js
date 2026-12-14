@@ -86,18 +86,21 @@ export const CURSOS = {
 			id: 'curso-introducao',
 			titulo: 'Curso de Introdução à Espeleologia',
 			descricao: 'Os fundamentos da exploração de cavernas: técnicas básicas, equipamentos essenciais e princípios de segurança e conservação.',
+			publico: 'Para iniciantes e para quem ainda não fez o CI.',
 			conteudo: ['Formação de cavernas', 'Técnicas verticais básicas', 'Uso de equipamentos', 'Princípios de mínimo impacto'],
 		},
 		{
 			id: 'curso-topografia',
 			titulo: 'Curso de Topografia de Cavernas',
 			descricao: 'Mapeamento e documentação espeleológica com métodos tradicionais e modernos.',
+			publico: 'Para membros que já estão no grupo há algum tempo.',
 			conteudo: ['Instrumentos topográficos', 'Técnicas de medição', 'Desenho de plantas e perfis', 'Processamento de dados'],
 		},
 	],
 	comoFunciona: {
 		titulo: 'Como funciona',
 		paragrafos: [
+			'Os cursos são voltados principalmente a membros do grupo, e a introdução é para iniciantes e para quem ainda não fez o CI.',
 			'Os cursos combinam aulas teóricas e atividades práticas em cavernas da região, ministradas por instrutores com experiência de campo.',
 			`Datas, valores e inscrições são divulgados nos canais do grupo. Para tirar dúvidas, escreva para ${EMAIL}.`,
 		],
