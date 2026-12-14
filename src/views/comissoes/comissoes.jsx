@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../../shared/link';
 import { PaginaCabecalho, PaginaChamada, PaginaSecao } from '../../components/pagina/pagina';
 import { COMISSOES } from '../../content/paginas';
 

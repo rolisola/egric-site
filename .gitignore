@@ -91,3 +91,6 @@ debug/
 *.swo
 *~
 .*.swp
+
+# Astro
+.astro

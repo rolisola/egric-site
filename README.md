@@ -1,6 +1,6 @@
 # EGRIC Site
 
-Site institucional para o EGRIC (Espeleo Grupo Rio Claro) desenvolvido em React + Vite.
+Site institucional para o EGRIC (Espeleo Grupo Rio Claro) feito com Astro (páginas estáticas) e ilhas de React só onde há interação.
 
 ## 🦇 Sobre o Projeto
 
@@ -10,8 +10,8 @@ Site oficial do Espeleo Grupo Rio Claro, uma organização dedicada à exploraç
 
 Este projeto utiliza:
 
-- **[React](https://react.dev/)** - Biblioteca JavaScript para interfaces
-- **[Vite](https://vite.dev/)** - Build tool ultrarrápido
+- **[Astro](https://astro.build/)** - Gera HTML estático; JavaScript só nas ilhas interativas
+- **[React](https://react.dev/)** - Usado nas ilhas interativas (formulário, expedições, diário)
 - **[React Icons](https://react-icons.github.io/react-icons/)** - Ícones para React
 - **[Yarn](https://yarnpkg.com/)** - Gerenciador de pacotes
 
@@ -67,12 +67,11 @@ Execute após `yarn build` para testar a build de produção.
 
 ## 🔧 Configuração
 
-### Vite
+### Astro
 
-A configuração do Vite está em `vite.config.js`. Este projeto usa:
-
-- **[@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react)** - Plugin oficial React para Vite
-- **Fast Refresh** - HMR (Hot Module Replacement) instantâneo
+A configuração está em `astro.config.mjs`. O site usa `output: 'static'`; as ilhas de React são
+carregadas com `client:*` em `src/pages/index.astro`. O cabeçalho usa um script sem framework
+em `src/components/Header.astro`.
 
 ### ESLint
 
@@ -155,15 +154,14 @@ egric-site/
 │   ├── manifest.json
 │   └── favicon.ico
 ├── src/                 # Código-fonte
-│   ├── components/      # Componentes React
-│   │   ├── Header/
-│   │   └── Footer/
-│   ├── pages/          # Páginas
-│   ├── assets/         # Imagens e recursos
-│   ├── App.js          # Componente principal
-│   └── index.js        # Ponto de entrada
-├── index.html          # Template HTML
-├── vite.config.js      # Configuração do Vite
+│   ├── components/      # Componentes (.astro e ilhas React)
+│   ├── layouts/         # Layout base (cabeçalho, rodapé, <head>)
+│   ├── pages/           # Rotas do Astro (cada arquivo vira uma página)
+│   ├── views/           # Conteúdo das páginas internas (React estático)
+│   ├── shared/          # Regras compartilhadas (contato, link)
+│   └── content/         # Textos das páginas
+├── functions/api/       # Cloudflare Pages Function do formulário
+├── astro.config.mjs     # Configuração do Astro
 └── package.json        # Dependências
 ```
 

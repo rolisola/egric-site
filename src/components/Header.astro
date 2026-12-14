@@ -1,0 +1,105 @@
+---
+/*
+ * Cabeçalho fixo com menu mobile. Estado de rolagem (compacto/translúcido) e
+ * abertura do menu ficam num script minúsculo, sem framework: a página inicial
+ * e as internas não carregam React só por causa do menu.
+ */
+import logoBranco from '../assets/img/logo_atual_branco.png';
+import './header/header.css';
+
+const links = [
+	{ href: '/', rotulo: 'INÍCIO' },
+	{ href: '/aboutus', rotulo: 'EGRIC' },
+	{ href: '/espeleologia', rotulo: 'ESPELEOLOGIA' },
+	{ href: '/cursos', rotulo: 'CURSOS' },
+	{ href: '/cartilhas', rotulo: 'CARTILHAS' },
+	{ href: '/galeria', rotulo: 'GALERIA' },
+	{ href: '/comissoes', rotulo: 'COMISSÕES' },
+];
+---
+
+<header class="header" data-header>
+	<div class="header-container">
+		<div class="logo">
+			<a href="/">
+				<img src={logoBranco.src} alt="EGRIC Logo" width="200" height="50" decoding="async" />
+			</a>
+		</div>
+
+		<button class="mobile-menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-principal" data-menu-toggle>
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+
+		<nav class="navbar" id="menu-principal" aria-label="Principal">
+			{links.map((link) => <a href={link.href} class="nav-link">{link.rotulo}</a>)}
+		</nav>
+	</div>
+</header>
+
+<script>
+	const OFFSET = 40;
+	const TOLERANCIA = 8;
+
+	const header = document.querySelector<HTMLElement>('[data-header]');
+	const botao = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+	const menu = document.querySelector<HTMLElement>('#menu-principal');
+
+	if (header && botao && menu) {
+		let menuAberto = false;
+		let compacto = false;
+		let ultimoY = 0;
+		let agendado = false;
+
+		const aplicar = () => {
+			header.classList.toggle('header--compact', compacto);
+			header.classList.toggle('header--menu-open', menuAberto);
+			header.classList.toggle('header--scrolled', window.scrollY > 0);
+		};
+
+		const atualizar = () => {
+			agendado = false;
+			const y = Math.max(window.scrollY, 0);
+			const delta = y - ultimoY;
+
+			if (!menuAberto) {
+				if (y <= OFFSET) {
+					compacto = false;
+					ultimoY = y;
+				} else if (Math.abs(delta) >= TOLERANCIA) {
+					compacto = delta > 0;
+					ultimoY = y;
+				}
+			} else {
+				ultimoY = y;
+			}
+			aplicar();
+		};
+
+		window.addEventListener(
+			'scroll',
+			() => {
+				if (!agendado) {
+					agendado = true;
+					requestAnimationFrame(atualizar);
+				}
+			},
+			{ passive: true },
+		);
+
+		const definirMenu = (aberto: boolean) => {
+			menuAberto = aberto;
+			botao.classList.toggle('active', aberto);
+			menu.classList.toggle('mobile-open', aberto);
+			botao.setAttribute('aria-expanded', String(aberto));
+			botao.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+			aplicar();
+		};
+
+		botao.addEventListener('click', () => definirMenu(!menuAberto));
+		menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => definirMenu(false)));
+
+		atualizar();
+	}
+</script>

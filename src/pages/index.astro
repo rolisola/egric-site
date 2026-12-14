@@ -1,0 +1,45 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroCaverna from '../components/hero-caverna/hero-caverna';
+import QuemSomos from '../components/quem-somos/quem-somos';
+import Atuacao from '../components/atuacao/atuacao';
+import Expedicoes from '../components/expedicoes/expedicoes';
+import Manifesto from '../components/manifesto/manifesto';
+import DiarioDeCampo from '../components/diario-de-campo/diario-de-campo';
+import Participe from '../components/participe/participe';
+import Canais from '../components/canais/canais';
+import Contato from '../components/contato/contato';
+import '../views/home/home.css';
+
+/*
+ * Página inicial. Só as partes interativas viram ilhas de React (client:*);
+ * o restante é HTML estático, sem JavaScript no navegador.
+ */
+---
+
+<Layout>
+	<div class="rv-home">
+		<HeroCaverna client:idle />
+		<QuemSomos />
+		<Atuacao client:visible />
+		<Expedicoes client:visible />
+		<Manifesto />
+		<DiarioDeCampo client:visible />
+		<Participe />
+
+		<section class="rv-secao rv-contato" id="contato" aria-labelledby="rv-contato-titulo">
+			<div class="rv-wrap rv-contato__grade">
+				<div>
+					<h2 id="rv-contato-titulo">Fale com o EGRIC</h2>
+					<p class="rv-intro">
+						Parcerias, imprensa, pesquisa ou dúvidas sobre como participar: escreva para o grupo ou use o formulário.
+					</p>
+					<Canais client:visible />
+				</div>
+				<div>
+					<Contato client:visible />
+				</div>
+			</div>
+		</section>
+	</div>
+</Layout>

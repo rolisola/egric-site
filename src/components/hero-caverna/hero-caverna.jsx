@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../shared/link';
 import { FaArrowRight, FaBookOpen } from 'react-icons/fa';
 import { criarAleatorio, gerarRocha } from '../../shared/caverna';
 import {

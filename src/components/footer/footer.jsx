@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../../shared/link';
 import logoBranco from '../../assets/img/logo_atual_branco.png';
 import './footer.css';
 import {
@@ -42,7 +42,7 @@ const Footer = () => {
 								aria-label="Ir para a página inicial"
 								title="Voltar ao início"
 							>
-								<img src={logoBranco} alt="EGRIC Logo" />
+								<img src={logoBranco.src} alt="EGRIC Logo" width="200" height="50" decoding="async" />
 							</Link>
 						</div>
 					</div>

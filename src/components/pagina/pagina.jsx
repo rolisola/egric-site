@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../../shared/link';
 import '../../styles/fonts.css';
 import './pagina.css';
 
