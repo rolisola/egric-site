@@ -37,9 +37,8 @@
 }
 
 /* ---------- Abertura ---------- */
-.pg-hero {
-	padding-bottom: 56px;
-	max-width: 880px !important;
+.pg .pg-hero {
+	padding-bottom: 24px;
 }
 
 .pg-hero h1 {
@@ -57,8 +56,8 @@
 }
 
 /* ---------- Seções ---------- */
-.pg-section {
-	padding-top: 56px;
+.pg .pg-section {
+	padding-top: 64px;
 }
 
 .pg-section__titulo {
@@ -225,8 +224,8 @@
 }
 
 /* ---------- Chamada final ---------- */
-.pg-cta {
-	margin-top: 72px;
+.pg .pg-cta {
+	padding-top: 80px;
 }
 
 .pg-cta__caixa {
@@ -255,6 +254,7 @@
 	font-style: normal;
 	display: grid;
 	gap: 6px;
+	justify-items: start;
 }
 
 .pg-contato-dados a {
@@ -340,4 +340,10 @@
 	.pg .card {
 		transition: none;
 	}
+}
+
+/* Links dentro dos cartões: o link-destaque padrão é grafite e some sobre o cartão escuro */
+.pg .card .link-destaque {
+	color: var(--egric-white);
+	border-bottom-color: rgba(255, 255, 255, 0.35);
 }
