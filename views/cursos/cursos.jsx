@@ -14,6 +14,9 @@ const Cursos = () => (
 						<h3>{curso.titulo}</h3>
 						<p>{curso.descricao}</p>
 						<p>
+							<strong>Para quem:</strong> {curso.publico}
+						</p>
+						<p>
 							<strong>Conteúdo</strong>
 						</p>
 						<ul className="rv-pagina__lista">
