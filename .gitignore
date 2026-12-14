@@ -91,3 +91,13 @@ debug/
 *.swo
 *~
 .*.swp
+
+# Saídas e caches de outros frameworks/ferramentas (aparecem ao alternar entre branches)
+.next
+.astro
+.angular
+.vercel
+.wrangler
+.dev.vars
+next-env.d.ts
+*.tsbuildinfo
