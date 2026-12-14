@@ -123,11 +123,11 @@ const HeroCaverna = () => {
 		};
 
 		const verificarMorcegos = () => {
-			const larg = hero.clientWidth;
-			const alt = hero.clientHeight;
+			const largura = hero.clientWidth;
+			const altura = hero.clientHeight;
 			for (const morcego of morcegos) {
-				const dx = morcego.x * larg - atual.x * larg;
-				const dy = morcego.y * alt + 18 - atual.y * alt;
+				const dx = (morcego.x - atual.x) * largura;
+				const dy = (morcego.y - atual.y) * altura + 18;
 				if (dx * dx + dy * dy < DISTANCIA_DESPERTAR * DISTANCIA_DESPERTAR) acordar(morcego);
 			}
 		};

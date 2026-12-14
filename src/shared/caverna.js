@@ -24,12 +24,12 @@ export const gerarRocha = (aleatorio, { largura, altura, lado, base, tip, chance
 	let caminho = `M0 ${y(0)} L0 ${y(sortear(aleatorio, base)).toFixed(1)}`;
 
 	while (x < largura) {
-		const largura_trecho = sortear(aleatorio, step);
+		const larguraTrecho = sortear(aleatorio, step);
 		if (aleatorio() < chance + bias * (x / largura)) {
-			const ponta_x = x + largura_trecho * (0.35 + aleatorio() * 0.3);
+			const ponta_x = x + larguraTrecho * (0.35 + aleatorio() * 0.3);
 			caminho += ` L${ponta_x.toFixed(1)} ${y(sortear(aleatorio, tip)).toFixed(1)}`;
 		}
-		x += largura_trecho;
+		x += larguraTrecho;
 		caminho += ` L${Math.min(x, largura).toFixed(1)} ${y(sortear(aleatorio, base)).toFixed(1)}`;
 	}
 
