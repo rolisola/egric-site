@@ -44,7 +44,7 @@ const Footer = () => {
 								aria-label="Ir para a página inicial"
 								title="Voltar ao início"
 							>
-								<img src={logoBranco} alt="EGRIC Logo" />
+								<img src={logoBranco.src} alt="EGRIC Logo" width={logoBranco.width} height={logoBranco.height} />
 							</Link>
 						</div>
 					</div>
