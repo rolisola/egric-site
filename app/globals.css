@@ -26,9 +26,15 @@
 	line-height: 1.5;
 	font-weight: 400;
 
+	/* Tema: escuro é o padrão; data-theme="light" no <html> troca (ver lib/tema.js) */
+	--tema-fundo: var(--egric-blue-dark);
+	--tema-texto: rgba(255, 255, 255, 0.87);
+	--tema-pagina: var(--egric-gradient-bg);
+	--tema-cabecalho: transparent;
+
 	color-scheme: light dark;
-	color: rgba(255, 255, 255, 0.87);
-	background-color: var(--egric-blue-dark);
+	color: var(--tema-texto);
+	background-color: var(--tema-fundo);
 
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
@@ -78,17 +84,18 @@ button:focus-visible {
 	outline: 4px auto -webkit-focus-ring-color;
 }
 
-@media (prefers-color-scheme: light) {
-	:root {
-		color: var(--egric-charcoal-900);
-		background-color: #ffffff;
-	}
+/* Tema claro: fundo claro, texto grafite e cabeçalho em azul escuro (o logo é branco) */
+:root[data-theme='light'] {
+	--tema-fundo: #f4f8fb;
+	--tema-texto: var(--egric-charcoal-900);
+	--tema-pagina: linear-gradient(135deg, #f4f8fb 0%, var(--egric-blue-pale) 100%);
+	--tema-cabecalho: var(--egric-blue-abyss);
+}
 
-	a:hover {
-		color: var(--egric-blue-dark);
-	}
+:root[data-theme='light'] a:hover {
+	color: var(--egric-blue-dark);
+}
 
-	button {
-		background-color: #f9f9f9;
-	}
+:root[data-theme='light'] button {
+	background-color: var(--egric-blue-dark);
 }

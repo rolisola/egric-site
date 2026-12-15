@@ -13,8 +13,8 @@
 .page-shell {
 	min-height: 100vh;
 	padding: calc(var(--header-height) + 90px) 0 80px;
-	background: var(--egric-gradient-bg);
-	color: rgba(255, 255, 255, 0.87);
+	background: var(--tema-pagina);
+	color: var(--tema-texto);
 	position: relative;
 }
 

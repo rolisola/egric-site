@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import useCompactOnScroll from '../../hooks/useCompactOnScroll';
+import ThemeToggle from '../tema-toggle/tema-toggle';
 import logoBranco from "../../assets/img/logo_atual_branco.png";
 import './header.css';
 
@@ -65,6 +66,7 @@ const Header = () => {
 					<Link href="/cartilhas" className="nav-link" onClick={closeMobileMenu}>CARTILHAS</Link>
 					<Link href="/galeria" className="nav-link" onClick={closeMobileMenu}>GALERIA</Link>
 					<Link href="/comissoes" className="nav-link" onClick={closeMobileMenu}>COMISSÕES</Link>
+					<ThemeToggle />
 				</nav>
 			</div>
 		</header>

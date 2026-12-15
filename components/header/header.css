@@ -40,6 +40,11 @@
 	backdrop-filter: blur(10px);
 }
 
+/* Tema claro: o cabeçalho ganha fundo azul escuro sólido, para o logo branco continuar visível */
+:root[data-theme='light'] .header::before {
+	background-color: var(--tema-cabecalho);
+}
+
 /* Menu sanduíche aberto: o painel lateral tem fundo próprio */
 .header--menu-open::before {
 	-webkit-backdrop-filter: none;
@@ -122,6 +127,39 @@
 
 .nav-link:active {
 	transform: scale(0.98);
+}
+
+/* Botão de tema claro/escuro: círculo com o mesmo visual dos links */
+.tema-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	flex-shrink: 0;
+	color: var(--egric-blue-light);
+	background-color: var(--egric-charcoal-800);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 50%;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+	font-size: 1rem;
+	transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.tema-toggle:hover {
+	background-color: var(--egric-gray-blue);
+	border-color: transparent;
+	transform: scale(1.05);
+}
+
+.tema-toggle:active {
+	transform: scale(0.96);
+}
+
+.tema-toggle:focus-visible {
+	outline: 2px solid var(--egric-white);
+	outline-offset: 2px;
 }
 
 /* Botão hambúrguer - escondido no desktop */
@@ -333,7 +371,8 @@
 	.header-container,
 	.logo img,
 	.navbar,
-	.nav-link {
+	.nav-link,
+	.tema-toggle {
 		transition: none;
 	}
 }

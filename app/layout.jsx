@@ -2,6 +2,7 @@ import Header from '../components/header/header';
 import Footer from '../components/footer/footer';
 import ScrollToHash from '../components/scrolltohash/scrolltohash';
 import { siteUrl } from '../lib/site';
+import { scriptTema } from '../lib/tema';
 
 // Estilos globais, na mesma ordem de cascata do site Vite anterior.
 import './globals.css';
@@ -36,7 +37,10 @@ export const viewport = {
 };
 
 const RootLayout = ({ children }) => (
-	<html lang="pt-BR">
+	<html lang="pt-BR" suppressHydrationWarning>
+		<head>
+			<script dangerouslySetInnerHTML={{ __html: scriptTema }} />
+		</head>
 		<body>
 			<ScrollToHash />
 			<Header />
