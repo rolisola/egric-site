@@ -4,7 +4,13 @@ import ScrollToHash from '../components/scrolltohash/scrolltohash';
 import { siteUrl } from '../lib/site';
 
 // Estilos globais, na mesma ordem de cascata do site Vite anterior.
+// Como no site Vite, o CSS das páginas é global. Sem isso, o Next carrega o CSS de cada página
+// só na navegação interna e a página aberta direto (F5) perde o layout.
 import './globals.css';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../components/pagina/pagina.css';
+import '../views/home/home.css';
 import '../styles/styles.css';
 
 const descricao =
