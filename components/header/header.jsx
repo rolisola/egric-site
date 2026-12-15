@@ -38,7 +38,7 @@ const Header = () => {
 			<div className="header-container">
 				<div className="logo">
 					<Link href="/" onClick={closeMobileMenu}>
-						<img src={logoBranco} alt="EGRIC Logo" />
+						<img src={logoBranco.src} alt="EGRIC Logo" width={logoBranco.width} height={logoBranco.height} />
 					</Link>
 				</div>
 
