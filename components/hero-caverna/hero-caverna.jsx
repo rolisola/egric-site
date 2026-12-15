@@ -60,7 +60,7 @@ const POUSOS = [
 	[0.95, 0.2],
 	[0.43, 0.05],
 ];
-const ATRASOS_BALANCO = POUSOS.map(() => -Math.random() * 6);
+const ATRASOS_BALANCO = POUSOS.map((_, indice) => -criarAleatorio(41 + indice)() * 6);
 const DISTANCIA_DESPERTAR = 75;
 const TEMPO_ACORDADO_MS = 9000;
 
