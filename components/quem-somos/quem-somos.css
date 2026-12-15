@@ -1,0 +1,77 @@
+.rv-quem-somos {
+	background: var(--rv-papel);
+}
+
+.rv-quem-somos__grade {
+	display: grid;
+	grid-template-columns: 5fr 7fr;
+	gap: clamp(2rem, 6vw, 5.5rem);
+	align-items: start;
+}
+
+.rv-quem-somos__prosa {
+	font-size: 1.1rem;
+	max-width: 62ch;
+}
+
+.rv-ficha {
+	margin: 2.2rem 0 0;
+	border: 1.5px solid var(--rv-indigo-900);
+	border-radius: 10px;
+	background: #fff;
+	overflow: hidden;
+}
+
+.rv-ficha__titulo {
+	margin: 0;
+	padding: 0.75rem 1.2rem;
+	background: var(--rv-indigo-900);
+	color: #fff;
+	font: 600 1.15rem/1.2 var(--rv-serif);
+}
+
+.rv-ficha dl {
+	margin: 0;
+	display: grid;
+	grid-template-columns: minmax(120px, 34%) 1fr;
+}
+
+.rv-ficha dt,
+.rv-ficha dd {
+	margin: 0;
+	padding: 0.8rem 1.2rem;
+	border-top: 1px solid var(--rv-linha);
+}
+
+.rv-ficha dt {
+	font-weight: 700;
+	color: var(--rv-indigo-900);
+	background: var(--rv-nevoa);
+}
+
+.rv-ficha dl > :nth-child(1),
+.rv-ficha dl > :nth-child(2) {
+	border-top: 0;
+}
+
+@media (max-width: 860px) {
+	.rv-quem-somos__grade {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 480px) {
+	.rv-ficha dl {
+		grid-template-columns: 1fr;
+	}
+
+	.rv-ficha dd {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	.rv-ficha dt {
+		background: transparent;
+		padding-bottom: 0.2rem;
+	}
+}
