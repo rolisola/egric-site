@@ -9,11 +9,13 @@ import { REGISTROS } from '../../content/diario';
 const legendaDoRegistro = (registro) => {
 	if (registro.foto && registro.credito) return `${registro.descricao} Foto: ${registro.credito}.`;
 	if (registro.foto) return registro.descricao;
+	if (registro.imagem) return `${registro.descricao} Imagem ilustrativa, gerada por IA.`;
 	return `${registro.descricao} Ilustração provisória, a foto entra em breve.`;
 };
 
 const Arte = ({ registro, indice }) => {
-	if (registro.foto) return <img src={registro.foto} alt={`${registro.titulo}. ${registro.descricao}`} loading="lazy" />;
+	const src = registro.foto || registro.imagem;
+	if (src) return <img src={src} alt={`${registro.titulo}. ${registro.descricao}`} loading="lazy" />;
 	return <IlustracaoCaverna cena={registro.cena} semente={101 + indice * 37} />;
 };
 

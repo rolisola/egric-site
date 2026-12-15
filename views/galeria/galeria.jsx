@@ -14,14 +14,18 @@ const Galeria = () => (
 				{REGISTROS.map((registro, indice) => (
 					<li key={registro.titulo}>
 						<figure className="rv-pagina__registro">
-							<IlustracaoCaverna cena={registro.cena} semente={101 + indice * 37} />
+							{registro.foto || registro.imagem ? (
+									<img src={registro.foto || registro.imagem} alt={`${registro.titulo}. ${registro.descricao}`} loading="lazy" />
+								) : (
+									<IlustracaoCaverna cena={registro.cena} semente={101 + indice * 37} />
+								)}
 							<figcaption>
 								<strong>{registro.titulo}</strong>
 								<span>{registro.descricao}</span>
 								{registro.foto ? null : (
 									<>
 										<br />
-										<small>Ilustração provisória, a foto entra em breve.</small>
+										<small>{registro.imagem ? 'Imagem ilustrativa, gerada por IA.' : 'Ilustração provisória, a foto entra em breve.'}</small>
 									</>
 								)}
 							</figcaption>
