@@ -65,6 +65,12 @@ export const ESPELEOLOGIA = {
 			{ termo: 'Espeleomergulho', definicao: 'Exploração de cavernas alagadas, com técnicas de mergulho.' },
 			{ termo: 'Progressão vertical', definicao: 'Descida e subida de poços e abismos com cordas e equipamentos específicos.' },
 			{ termo: 'Prospecção', definicao: 'Busca sistemática de novas cavidades em uma região.' },
+			{
+				termo: 'Carste',
+				definicao: 'Tipo de relevo modelado pela dissolução de rochas solúveis, como o calcário. É onde se formam muitas das cavernas conhecidas.',
+			},
+			{ termo: 'Espeleotemas', definicao: 'Depósitos minerais que crescem dentro das cavernas, como estalactites e estalagmites.' },
+			{ termo: 'Troglóbios', definicao: 'Animais restritos ao ambiente subterrâneo, adaptados a viver sem luz.' },
 		],
 	},
 	chamada: {
