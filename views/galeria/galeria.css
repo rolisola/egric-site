@@ -1,0 +1,52 @@
+.rv-videos {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 4rem;
+	padding: 0;
+	margin: 2rem 0 0;
+	list-style: none;
+}
+
+.rv-videos a {
+	display: grid;
+	grid-template-columns: auto 1fr auto;
+	align-items: center;
+	gap: 1rem;
+	padding-block: 1.6rem;
+	border-top: 1px solid var(--rv-linha);
+	font-size: 1rem;
+	line-height: 1.4;
+	color: var(--rv-grafite-2);
+}
+
+.rv-videos strong {
+	display: block;
+	font: 700 1.45rem/1.12 var(--rv-serif);
+	color: var(--rv-indigo-900);
+	margin: .2rem 0 .45rem;
+}
+
+.rv-videos a svg:first-child {
+	width: 46px;
+	height: 46px;
+	background: var(--rv-nevoa);
+	border-radius: 50%;
+	color: var(--rv-indigo-700);
+	padding: .9rem;
+	transition: background .2s, color .2s;
+}
+
+.rv-videos a:hover svg:first-child {
+	background: var(--rv-indigo-900);
+	color: white;
+}
+
+.rv-videos a:hover strong {
+	text-decoration: underline;
+}
+
+@media (max-width: 840px) {
+	.rv-videos {
+		grid-template-columns: 1fr;
+	}
+}

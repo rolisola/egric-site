@@ -42,11 +42,12 @@ export const viewport = {
 };
 
 const RootLayout = ({ children }) => (
-	<html lang="pt-BR">
+	<html lang="pt-BR" data-scroll-behavior="smooth">
 		<body>
+			<a className="pular-menu" href="#conteudo">Pular para o conteúdo</a>
 			<ScrollToHash />
 			<Header />
-			<main>{children}</main>
+			<main id="conteudo">{children}</main>
 			<Footer />
 		</body>
 	</html>

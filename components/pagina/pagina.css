@@ -1,44 +1,28 @@
-/*
- * Estilo das páginas internas. Tokens (cores, fontes) vêm de styles/tokens.css,
- * compartilhado com a home. Tudo fica dentro de .rv-pagina.
- */
-@import "../../styles/tokens.css";
-
-.rv-pagina *,
-.rv-pagina *::before,
-.rv-pagina *::after {
-	box-sizing: border-box;
-}
-
-.rv-pagina h1,
-.rv-pagina h2,
-.rv-pagina h3 {
+.rv-pagina :is(h1,h2,h3) {
 	font-family: var(--rv-serif);
 	color: var(--rv-indigo-900);
-	line-height: 1.12;
+	line-height: 1.1;
 	margin: 0;
 	text-wrap: balance;
+	letter-spacing: -.025em;
 }
 
 .rv-pagina h1 {
 	font-size: var(--rv-t-hero);
-	font-weight: 700;
 }
 
 .rv-pagina h2 {
-	font-size: clamp(1.9rem, 1.3rem + 2vw, 2.4rem);
-	font-weight: 700;
+	font-size: clamp(2rem, 3.4vw, 3.25rem);
 	margin-bottom: 1.5rem;
 }
 
 .rv-pagina h3 {
-	font-size: var(--rv-t-md);
-	font-weight: 600;
-	margin-bottom: 0.5rem;
+	font-size: clamp(1.55rem, 2.1vw, 2.1rem);
 }
 
 .rv-pagina p {
 	margin: 0 0 1rem;
+	text-wrap: pretty;
 }
 
 .rv-pagina p:last-child {
@@ -47,41 +31,84 @@
 
 .rv-pagina__cabecalho {
 	position: relative;
-	padding: calc(var(--header-height, 88px) + clamp(3rem, 7vw, 5.5rem)) 0 clamp(3rem, 6vw, 4.5rem);
-	background: linear-gradient(160deg, var(--rv-noite) 0%, var(--rv-noite-2) 55%, var(--rv-indigo-900) 100%);
+	isolation: isolate;
+	padding: calc(var(--header-height) + clamp(3rem, 6vw, 6rem)) 0 1rem;
+	background: var(--rv-noite);
 	color: #fff;
+}
+
+.rv-pagina__cabecalho::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	inset-block: 0;
+	right: max(0px, 50% - var(--rv-conteudo) / 2 - 6rem);
+	width: min(65%, 48rem);
+	background:
+		linear-gradient(#011725d9, transparent 42%),
+		linear-gradient(90deg, var(--rv-noite), #021c30db 18%, #021c301f 72%),
+		var(--cena) center / cover no-repeat;
+	mask-image: linear-gradient(90deg, transparent, #000 22% 84%, transparent);
+}
+
+.rv-pagina__credito {
+	display: flex;
+	width: fit-content;
+	max-width: 100%;
+	min-height: 44px;
+	margin: clamp(1rem, 2vw, 2.25rem) 0 0 auto;
+	gap: .55rem;
+	align-items: center;
+	padding: .35rem .8rem;
+	background: #021827b8;
+	color: #fff;
+	font-size: .85rem;
+	line-height: 1.35;
+	border-radius: 8px;
+}
+
+.rv-pagina__credito:hover {
+	text-decoration: underline;
+}
+
+.rv-pagina__credito svg {
+	flex-shrink: 0;
 }
 
 .rv-pagina__cabecalho h1 {
-	color: #fff;
-	max-width: 18ch;
+	color: white;
+	margin-bottom: 1.25rem;
 }
 
 .rv-pagina__cabecalho .rv-intro {
-	color: rgba(255, 255, 255, 0.85);
+	color: #e4f2f5;
+	max-width: min(49ch, 54%);
+	margin-bottom: 0;
 }
 
-.rv-pagina__cabecalho::after {
-	content: '';
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	height: 6px;
-	background: var(--rv-faixa);
-}
-
-.rv-pagina__eyebrow {
-	font-size: 0.85rem;
+.rv-pagina__trilha {
+	display: flex;
+	gap: .5rem;
+	align-items: center;
+	font-size: 1rem;
 	font-weight: 700;
-	letter-spacing: 0.14em;
-	text-transform: uppercase;
-	color: var(--rv-ciano);
-	margin-bottom: 1rem;
+	color: var(--rv-amarelo);
+}
+
+.rv-pagina__trilha a {
+	display: inline-flex;
+	align-items: center;
+	min-width: 44px;
+	min-height: 44px;
+	color: white;
+}
+
+.rv-pagina__trilha a:hover {
+	text-decoration: underline;
 }
 
 .rv-pagina__secao {
-	padding: clamp(3.5rem, 6vw, 5rem) 0;
+	padding-block: clamp(3.5rem, 5vw, 5rem);
 	background: var(--rv-papel);
 }
 
@@ -91,139 +118,173 @@
 
 .rv-pagina__texto {
 	max-width: 68ch;
+	font-size: 1.15rem;
+	overflow-wrap: anywhere;
 }
 
-.rv-pagina__nota {
+.rv-pagina--legal h1 {
+	font-size: var(--rv-t-secao);
+}
+
+.rv-pagina--legal h2 {
+	font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+	margin-bottom: .75rem;
+}
+
+.rv-pagina--legal h2:not(:first-child) {
+	margin-top: 2.5rem;
+}
+
+.rv-pagina--legal .rv-pagina__texto a {
+	color: var(--rv-indigo-700);
+	text-decoration: underline;
+}
+
+.rv-pagina .rv-pagina__nota {
 	margin-top: 1.5rem;
-	font-size: 0.95rem;
+	font-size: 1rem;
 	color: var(--rv-grafite-2);
 }
 
 .rv-pagina__cartoes {
 	list-style: none;
-	margin: 0;
+	margin: 2rem 0 0;
 	padding: 0;
 	display: grid;
-	gap: 1.25rem;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+	gap: 1.5rem;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 19.0625rem), 1fr));
+}
+
+.rv-pagina__cartoes--dupla {
+	grid-template-columns: 1fr 1fr;
 }
 
 .rv-pagina__cartao {
+	overflow-wrap: anywhere;
 	display: flex;
 	flex-direction: column;
-	gap: 0.75rem;
-	height: 100%;
-	padding: 1.6rem;
+	gap: .8rem;
+	padding: clamp(1.4rem, 2.3vw, 2.2rem);
 	background: #fff;
 	border: 1px solid var(--rv-linha);
 	border-radius: 16px;
 }
 
+.rv-pagina__cartao .rv-foto {
+	aspect-ratio: 2;
+	margin-bottom: .6rem;
+	border-radius: 10px;
+}
+
+.rv-sobre #historia .rv-foto {
+	max-width: 390px;
+	aspect-ratio: 4/5;
+}
+
+.rv-pagina__cartao > p {
+	margin: 0;
+}
+
+.rv-pagina__cartao:target {
+	border-color: var(--rv-indigo);
+}
+
+.rv-pagina__cartao details {
+	border-top: 1px solid var(--rv-linha);
+}
+
+.rv-pagina__cartao summary {
+	min-height: 44px;
+	padding: .75rem 0 .5rem;
+	cursor: pointer;
+	color: var(--rv-indigo-700);
+	font-weight: 700;
+}
+
+.rv-pagina__cartao summary:hover {
+	text-decoration: underline;
+}
+
+.rv-pagina__cartao details[open] summary {
+	margin-bottom: 1rem;
+}
+
 .rv-pagina__numero {
-	font-family: var(--rv-serif);
-	font-size: 2.2rem;
-	line-height: 1;
+	font: 700 italic 2.3rem/1 var(--rv-serif);
 	color: var(--rv-indigo);
 }
 
 .rv-pagina__acoes {
 	margin-top: auto;
-	padding-top: 0.5rem;
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.6rem;
+	gap: 1rem;
+}
+
+.rv-pagina__acoes small {
+	flex-basis: 100%;
+	color: var(--rv-grafite-2);
 }
 
 .rv-pagina__acoes .rv-botao {
-	color: var(--rv-indigo-900);
+	padding-inline: 1.1rem;
 }
 
 .rv-pagina__lista {
-	list-style: none;
 	margin: 0;
-	padding: 0;
+	padding-left: 1.3rem;
 	display: grid;
-	gap: 0.6rem;
+	gap: .5rem;
 }
 
-.rv-pagina__lista li {
-	position: relative;
-	padding-left: 1.25rem;
+.rv-pagina__lista li::marker {
+	color: var(--rv-indigo);
 }
 
-.rv-pagina__lista li::before {
-	content: '';
-	position: absolute;
-	left: 0;
-	top: 0.6em;
-	width: 0.5rem;
-	height: 0.5rem;
-	border-radius: 50%;
-	background: var(--rv-indigo);
+.rv-pagina__busca {
+	display: flex;
+	align-items: center;
+	gap: .7rem;
+	background: #fff;
+	border: 1px solid var(--rv-indigo);
+	border-radius: 30px;
+	padding: .7rem 1.2rem;
+	max-width: 30rem;
+	margin-bottom: 1rem;
+}
+
+.rv-pagina__busca:focus-within {
+	box-shadow: 0 0 0 3px var(--rv-ciano);
+}
+
+.rv-pagina__busca input {
+	width: 100%;
+	min-width: 0;
+	outline: none;
+	font: inherit;
+	border: 0;
+	color: var(--rv-noite);
 }
 
 .rv-pagina__glossario {
-	margin: 0;
+	margin: 2rem 0 0;
 	display: grid;
-	gap: 1.25rem 2rem;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+	gap: 1.5rem 2.5rem;
+	grid-template-columns: repeat(2, 1fr);
 }
 
 .rv-pagina__glossario div {
-	padding-left: 1rem;
-	border-left: 4px solid var(--rv-indigo);
+	padding: 1rem 0 0;
+	border-top: 1px solid var(--rv-linha);
 }
 
 .rv-pagina__glossario dt {
-	font-family: var(--rv-serif);
-	font-size: 1.15rem;
-	font-weight: 700;
+	font: 700 1.6rem/1.2 var(--rv-serif);
 	color: var(--rv-indigo-900);
 }
 
 .rv-pagina__glossario dd {
-	margin: 0.25rem 0 0;
-}
-
-.rv-pagina__galeria {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-	display: grid;
-	gap: 1.5rem;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-}
-
-.rv-pagina__registro {
-	margin: 0;
-	overflow: hidden;
-	background: #fff;
-	border: 1px solid var(--rv-linha);
-	border-radius: 16px;
-}
-
-.rv-pagina__registro svg {
-	display: block;
-	width: 100%;
-	height: auto;
-	aspect-ratio: 16 / 10;
-}
-
-.rv-pagina__registro figcaption {
-	padding: 1.1rem 1.25rem 1.4rem;
-}
-
-.rv-pagina__registro strong {
-	display: block;
-	margin-bottom: 0.25rem;
-	font-family: var(--rv-serif);
-	font-size: 1.2rem;
-	color: var(--rv-indigo-900);
-}
-
-.rv-pagina__registro small {
-	font-size: 0.9rem;
-	color: var(--rv-grafite-2);
+	margin: .55rem 0 0;
 }
 
 .rv-pagina__chamada {
@@ -232,20 +293,67 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 1.5rem;
-	padding: clamp(1.75rem, 4vw, 2.75rem);
-	background: var(--rv-indigo-900);
-	border-radius: 20px;
-	color: #fff;
+	padding: clamp(1.75rem, 4vw, 4rem);
+	background: linear-gradient(90deg, var(--rv-noite) 30%, #032233c9), url('/imagens/curvas.svg') right bottom / cover var(--rv-noite-2);
+	border-radius: 18px;
+	color: white;
 }
 
 .rv-pagina__chamada h2 {
-	margin-bottom: 0.5rem;
-	color: #fff;
-	font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2rem);
+	margin-bottom: .5rem;
+	color: white;
+	font-size: clamp(1.9rem, 3vw, 3rem);
 }
 
 .rv-pagina__chamada p {
-	max-width: 52ch;
-	margin: 0;
-	color: rgba(255, 255, 255, 0.85);
+	max-width: 53ch;
+	color: #e4f2f5;
+}
+
+@media (min-width: 801px) {
+	.rv-sobre #historia .rv-wrap {
+		gap: 1.5rem 3rem;
+		align-content: center;
+	}
+
+	.rv-sobre #historia h2 {
+		grid-column: 2;
+		margin-bottom: 0;
+		align-self: end;
+	}
+
+	.rv-sobre #historia .rv-foto {
+		grid-area: 1 / 1 / span 2;
+		align-self: center;
+	}
+	.rv-sobre .rv-pagina__secao .rv-wrap {
+		display: grid;
+		grid-template-columns: 2fr 3fr;
+		gap: 3rem;
+	}
+}
+
+@media (max-width: 800px) {
+	.rv-sobre #historia .rv-foto {
+		margin: 0 auto 2rem;
+	}
+	.rv-pagina__cabecalho::before {
+		width: 100%;
+		mask-image: none;
+		background:
+			linear-gradient(135deg, #031d30ed, #031d30a8),
+			var(--cena) center / cover var(--rv-noite);
+	}
+
+	.rv-pagina__credito {
+		margin: 1rem 0 .5rem;
+	}
+
+	.rv-pagina__cabecalho .rv-intro {
+		max-width: 45ch;
+	}
+
+	.rv-pagina__glossario, .rv-pagina__cartoes--dupla {
+		grid-template-columns: 1fr;
+	}
 }

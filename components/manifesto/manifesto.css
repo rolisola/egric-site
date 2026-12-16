@@ -2,7 +2,8 @@
 	position: relative;
 	overflow: hidden;
 	padding-block: clamp(4rem, 8vw, 7.5rem);
-	background: var(--rv-noite);
+	background: linear-gradient(90deg, #011b2afc 5%, #011b2ad4 47%, #011b2a36),
+		url('/campo/passagem.webp') right center / cover;
 	color: #fff;
 }
 
@@ -13,7 +14,8 @@
 }
 
 .rv-manifesto__barra {
-	background: var(--rv-faixa);
+	width: 6px;
+	background: var(--rv-amarelo);
 	border-radius: 3px;
 }
 
@@ -30,8 +32,12 @@
 
 .rv-manifesto figcaption {
 	margin-top: 1.4rem;
-	color: #c5c5dd;
+	color: #d6e8ec;
 	font-size: 1rem;
+}
+
+.rv-manifesto a:hover {
+	text-decoration: underline;
 }
 
 .rv-manifesto figcaption b {

@@ -1,339 +1,211 @@
-/*
- * Alturas do header (normal e compacto) por breakpoint.
- * --header-height também é usado pelas páginas (styles.css / cartilhas.css)
- * para começar o conteúdo abaixo do header fixo — por isso é sempre a altura NORMAL,
- * assim o conteúdo não "pula" quando o header compacta.
- */
 :root {
-	--header-height: 82px;
-	--header-height-compact: 60px;
-	--header-logo-height: 50px;
-	--header-logo-height-compact: 38px;
+	--header-height: clamp(88px, 7.5vw, 112px);
 }
 
-/* Header sempre fixo; fica compacto ao rolar para baixo e volta ao normal ao rolar para cima */
 .header {
 	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	z-index: 1000;
+	inset: 0 0 auto;
+	z-index: 100;
+	color: #fff;
+	font-family: var(--rv-sans);
 }
 
-/*
- * Fundo do header numa camada própria. O backdrop-filter fica aqui (e não no .header)
- * porque ele transformaria o .header no "containing block" do menu mobile (.navbar fixed),
- * que passaria a se posicionar em relação ao header em vez da tela.
- */
 .header::before {
 	content: '';
 	position: absolute;
 	inset: 0;
 	z-index: -1;
-	background-color: transparent;
-	transition: background-color 0.3s ease-in-out;
+	transition: background-color .3s, backdrop-filter .3s;
 }
 
-/* Sem faixa colorida: fora do topo, só desfoca o conteúdo que passa por trás dos botões */
-.header--scrolled::before {
-	-webkit-backdrop-filter: blur(10px);
-	backdrop-filter: blur(10px);
-}
-
-/* Menu sanduíche aberto: o painel lateral tem fundo próprio */
-.header--menu-open::before {
-	-webkit-backdrop-filter: none;
-	backdrop-filter: none;
+.header--scrolled::before, .header--menu-open::before {
+	background: rgb(3 26 42 / .94);
+	backdrop-filter: blur(14px);
 }
 
 .header-container {
-	max-width: 1200px;
+	width: min(100% - 2 * var(--rv-gutter), var(--rv-largura));
+	margin: auto;
 	height: var(--header-height);
-	margin: 0 auto;
-	padding: 0 2rem;
 	display: flex;
-	justify-content: space-between;
 	align-items: center;
-	position: relative;
-	transition: height 0.3s ease-in-out;
+	justify-content: space-between;
+	gap: 1rem;
+	border-bottom: 1px solid #ffffff30;
+	transition: height .3s;
 }
 
 .header--compact .header-container {
-	height: var(--header-height-compact);
+	height: min(68px, var(--header-height));
 }
 
-.logo a {
+.header a {
+	min-height: 44px;
+	min-width: 44px;
+}
+
+.logo {
 	display: flex;
 	align-items: center;
-	text-decoration: none;
-	transition: transform 0.2s ease;
-	z-index: 1001;
-}
-
-.logo a:hover {
-	transform: scale(1.05);
 }
 
 .logo img {
-	height: var(--header-logo-height);
+	display: block;
+	height: calc(var(--header-height) * .67);
 	width: auto;
-	transition: height 0.3s ease-in-out;
+	transition: height .3s;
+}
+
+.header :focus-visible {
+	outline-color: var(--rv-amarelo);
 }
 
 .header--compact .logo img {
-	height: var(--header-logo-height-compact);
+	height: min(48px, calc(var(--header-height) * .67));
 }
 
-/* Navbar desktop */
 .navbar {
 	display: flex;
-	gap: 0.75rem;
 	align-items: center;
-	transition: gap 0.3s ease-in-out;
+	gap: clamp(1.15rem, 2.4vw, 2.75rem);
 }
 
-/* Links como botões grafite com texto azul */
 .nav-link {
-	color: var(--egric-blue-light);
-	background-color: var(--egric-charcoal-800);
-	border: 1px solid rgba(255, 255, 255, 0.08);
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-	text-decoration: none;
-	font-weight: 600;
-	font-size: 0.95rem;
-	letter-spacing: 0.03em;
-	padding: 0.5rem 1rem;
-	border-radius: 10px;
-	transition: transform 0.2s ease, background-color 0.2s ease, padding 0.3s ease-in-out, font-size 0.3s ease-in-out;
 	position: relative;
+	text-align: center;
+	padding: .75rem 0;
+	font-size: clamp(.96rem, 1.18vw, 1.13rem);
+	font-weight: 700;
 }
 
-/* Hover: cresce 5% e o fundo vira grafite + azul */
-.nav-link:hover {
-	color: var(--egric-blue-light);
-	background-color: var(--egric-gray-blue);
-	transform: scale(1.05);
+.nav-link::after {
+	content: '';
+	position: absolute;
+	inset: auto 0 .3rem;
+	height: 2px;
+	background: var(--rv-amarelo);
+	transform: scaleX(0);
+	transform-origin: left;
+	transition: transform .22s;
 }
 
-.nav-link:focus-visible {
-	outline: 2px solid var(--egric-white);
-	outline-offset: 2px;
+.nav-link:hover::after, .nav-link[aria-current]::after {
+	transform: scaleX(1);
 }
 
-.nav-link:active {
-	transform: scale(0.98);
+.nav-link[aria-current] {
+	color: var(--rv-amarelo);
 }
 
-/* Botão hambúrguer - escondido no desktop */
-.mobile-menu-toggle {
+.header-participe {
+	display: flex;
+	align-items: center;
+	gap: .7rem;
+	border-radius: 100px;
+	padding: .65rem 1.3rem;
+	border: 1px solid #ffffffab;
+	font-weight: 700;
+	transition: background .22s, color .22s;
+}
+
+.header-participe svg {
+	font-size: 1.2rem;
+}
+
+.header-participe:hover {
+	background: #fff;
+	color: var(--rv-noite);
+}
+
+.mobile-menu-toggle, .nav-link--contato, .header-fundo {
 	display: none;
-	flex-direction: column;
-	justify-content: space-around;
-	width: 30px;
-	height: 25px;
-	background: transparent;
-	border: none;
-	cursor: pointer;
-	padding: 0;
-	z-index: 1001;
 }
 
-.mobile-menu-toggle span {
-	width: 30px;
-	height: 3px;
-	background-color: #fff;
-	border-radius: 3px;
-	transition: all 0.3s ease;
-	transform-origin: center;
-}
-
-.mobile-menu-toggle.active span:nth-child(1) {
-	transform: rotate(45deg) translate(7px, 7px);
-}
-
-.mobile-menu-toggle.active span:nth-child(2) {
-	opacity: 0;
-}
-
-.mobile-menu-toggle.active span:nth-child(3) {
-	transform: rotate(-45deg) translate(7px, -7px);
-}
-
-/* Menu de navegação reduzido no header compacto (apenas desktop) */
-@media (min-width: 969px) {
-	.header--compact .navbar {
-		gap: 0.6rem;
-	}
-
-	.header--compact .nav-link {
-		font-size: 0.88rem;
-		padding: 0.35rem 0.85rem;
-	}
-}
-
-@media (min-width: 969px) and (max-width: 1024px) {
-	.header--compact .navbar {
-		gap: 0.5rem;
-	}
-}
-
-/* Media queries para responsividade */
-
-/* Tablets em modo paisagem e telas médias */
-@media (max-width: 1024px) {
-	:root {
-		--header-height: 78px;
-		--header-height-compact: 58px;
-	}
-
-	.header-container {
-		padding: 0 1.5rem;
-	}
-
+@media (min-width: 1001px) and (max-width: 1199px) {
 	.navbar {
-		gap: 0.6rem;
-	}
-
-	.nav-link {
-		font-size: 0.88rem;
-		padding: 0.45rem 0.8rem;
+		gap: clamp(.65rem, 7vw - 3.75rem, 1.4rem);
 	}
 }
 
-/* Tablets em modo retrato */
-@media (max-width: 968px) {
-	/* Mobile/tablet: apenas o logo à esquerda e o hambúrguer à direita */
+@media (max-width: 1000px) {
 	:root {
-		--header-height: 64px;
-		--header-height-compact: 52px;
-		--header-logo-height: 40px;
-		--header-logo-height-compact: 32px;
+		--header-height: 80px;
+	}
+
+	html:has(.header--menu-open) {
+		overflow: hidden;
 	}
 
 	.header-container {
-		padding: 0 1rem;
+		gap: .8rem;
 	}
 
-	/* Mostrar botão hambúrguer em tablets e mobile */
+	.header-participe {
+		margin-left: auto;
+		padding: .5rem 1rem;
+	}
+
 	.mobile-menu-toggle {
-		display: flex;
+		display: grid;
+		place-items: center;
+		flex-shrink: 0;
+		order: 1;
+		height: 44px;
+		width: 44px;
+		margin-right: -.55rem;
+		font-size: 1.65rem;
 	}
 
-	/* Menu mobile/tablet */
 	.navbar {
-		position: fixed;
-		top: 0;
-		right: -100%;
-		height: 100vh;
-		width: 65%;
-		max-width: 350px;
-		background-color: var(--egric-blue-deep);
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		gap: 2rem;
-		transition: right 0.3s ease-in-out;
-		box-shadow: -2px 0 10px rgba(0, 0, 0, 0.3);
-		z-index: 1000;
+		display: none;
+		position: absolute;
+		inset: 100% 0 auto;
+		padding: .5rem var(--rv-gutter) 1.5rem;
+		background: var(--rv-noite);
+		max-height: calc(100dvh - var(--header-height));
+		overflow: auto;
+		overscroll-behavior: contain;
 	}
 
-	.navbar.mobile-open {
-		right: 0;
+	.header--menu-open .navbar, .nav-link--contato {
+		display: block;
 	}
 
-	/* Painel com margem interna para os botões não encostarem nas bordas */
-	.navbar {
-		padding: 0 1.5rem;
-		box-sizing: border-box;
+	.header-fundo {
+		display: block;
+		position: absolute;
+		inset: 100% 0 auto;
+		height: 100dvh;
+		background: #031d307a;
+		touch-action: none;
+		z-index: -1;
 	}
 
 	.nav-link {
+		display: block;
+		text-align: left;
 		font-size: 1.2rem;
-		padding: 0.875rem 1.75rem;
-		width: 100%;
-		box-sizing: border-box;
-		text-align: center;
+		padding: .8rem 0;
+		border-bottom: 1px solid #ffffff23;
+	}
+
+	.nav-link::after {
+		display: none;
 	}
 }
 
-/* Smartphones em modo paisagem */
-@media (max-width: 768px) {
-	.navbar {
-		width: 70%;
-		max-width: 300px;
-		gap: 1.5rem;
-	}
-
-	.nav-link {
-		font-size: 1.1rem;
-		padding: 0.75rem 1.5rem;
+@media (max-width: 359px) {
+	.header-participe {
+		padding-inline: .65rem;
 	}
 }
 
-/* Smartphones em modo retrato */
-@media (max-width: 480px) {
+@media (max-height: 520px) and (orientation: landscape) {
 	:root {
-		--header-height: 51px;
-		--header-height-compact: 46px;
-		--header-logo-height: 35px;
-		--header-logo-height-compact: 30px;
+		--header-height: 56px;
 	}
 
-	.header-container {
-		padding: 0 0.75rem;
-	}
-
-	.navbar {
-		width: 80%;
-		gap: 1.25rem;
-	}
-
-	.nav-link {
-		font-size: 1rem;
-		padding: 0.625rem 1.25rem;
-	}
-}
-
-/* Smartphones pequenos */
-@media (max-width: 360px) {
-	:root {
-		--header-height: 48px;
-		--header-height-compact: 44px;
-		--header-logo-height: 32px;
-		--header-logo-height-compact: 28px;
-	}
-
-	.header-container {
-		padding: 0 0.5rem;
-	}
-
-	.navbar {
-		width: 85%;
-	}
-
-	.nav-link {
-		font-size: 0.95rem;
-		padding: 0.5rem 1rem;
-	}
-
-	.mobile-menu-toggle {
-		width: 26px;
-		height: 22px;
-	}
-
-	.mobile-menu-toggle span {
-		width: 26px;
-		height: 2.5px;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.header,
-	.header::before,
-	.header-container,
-	.logo img,
-	.navbar,
-	.nav-link {
-		transition: none;
+	.header :focus-visible {
+		outline-offset: 1px;
 	}
 }

@@ -42,6 +42,12 @@ const Participe = () => (
 					<p className="rv-participe__aviso">
 						Data e local podem mudar ao longo do semestre. Antes de ir, confirme a próxima reunião pelo Instagram ou por e-mail.
 					</p>
+					<div className="rv-participe__acoes">
+						<a className="rv-botao rv-botao--claro" href="#contato">Falar com o grupo</a>
+						<a className="rv-link" href="https://maps.app.goo.gl/LqhKgZtp4CEbsiyk6" target="_blank" rel="noopener noreferrer">
+							Ver no mapa <FaArrowRight aria-hidden="true" />
+						</a>
+					</div>
 				</div>
 
 				<aside className="rv-participe__lateral" aria-label="Outras formas de participar">
