@@ -67,31 +67,6 @@ export const SOBRE = {
 				'Diretores de Patrimônio: João Victor Bontempo (Biologia) e Daniel Hideki (Biologia)',
 			],
 		},
-		diretorias: [
-			{
-				gestao: 'Gestão 2016 (site oficial antigo)',
-				membros: [
-					'Diretor Presidente: Leonardo Garcia Rodrigues',
-					'Vice-presidente: Gabriel Leite',
-					'Secretária Geral: Mariana Ikeda Miura',
-					'Tesouraria: Juliana Martuscelli Machado',
-					'Diretor de Relações Públicas: Raphael Parra',
-					'Diretor de Patrimônio: Caio Saad',
-				],
-			},
-			{
-				gestao: 'Gestão 2020 (registro via Beautiful Brazil, acesso em 18/06/2020)',
-				fonte: 'https://beautifulbrazil.blog.br/egric-espeleo-grupo-rio-claro/',
-				membros: [
-					'Diretora Presidente: Elizandra Goldoni Gomig',
-					'Vice-presidente: Higor Lourenzoni Bonzanini',
-					'Secretárias Gerais: Thais Pereira de Medeiros e Fernanda Braido',
-					'Tesouraria: Ian Meireles da Cunha',
-					'Diretor de Relações Públicas: Rafael Fonseca Ferreira',
-					'Diretores de Patrimônio: Felipe Janeiro Bonfá e Kenny Lee',
-				],
-			},
-		],
 	},
 };
 

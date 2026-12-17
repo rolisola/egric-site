@@ -63,27 +63,6 @@ const AboutUs = () => (
 					</p>
 				</li>
 			</ul>
-			<h3>Gestões anteriores</h3>
-			<ul className="rv-pagina__cartoes rv-pagina__cartoes--dupla">
-				{SOBRE.historico.diretorias.map((dir) => (
-					<li key={dir.gestao} className="rv-pagina__cartao">
-						<h3>{dir.gestao}</h3>
-						<ul className="rv-pagina__lista">
-							{dir.membros.map((membro) => (
-								<li key={membro}>{membro}</li>
-							))}
-						</ul>
-						{dir.fonte && (
-							<p className="rv-pagina__nota">
-								Fonte:{' '}
-								<a className="rv-link" href={dir.fonte} target="_blank" rel="noopener noreferrer">
-									Beautiful Brazil
-								</a>
-							</p>
-						)}
-					</li>
-				))}
-			</ul>
 		</PaginaSecao>
 
 		<section className="rv-secao rv-pagina__secao rv-pagina__secao--clara">
