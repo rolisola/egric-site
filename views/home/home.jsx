@@ -28,7 +28,7 @@ const Home = () => {
 					<div>
 						<h2 id="rv-contato-titulo">Fale com o EGRIC</h2>
 						<p className="rv-intro">
-							Parcerias, imprensa, pesquisa ou dúvidas sobre como participar: escreva para o grupo ou use o formulário.
+							Quer participar de uma reunião, propor uma parceria ou falar sobre pesquisa? Escreva para o grupo.
 						</p>
 						<Canais />
 					</div>

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main, dev]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Lint, testes e builds (Next.js + Cloudflare)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Mesmas variáveis do build de produção; sem segredos reais, o CI nunca envia e-mail.
+      NEXT_PUBLIC_SITE_URL: https://egric.example
+      CONTATO_ENVIAR_EMAIL: 'false'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Ativa o Yarn do packageManager
+        run: corepack enable
+
+      - name: Instala dependências
+        run: yarn install --immutable
+
+      - name: Lint
+        run: yarn lint
+
+      - name: Testes unitários e da API de contato
+        run: yarn test
+
+      - name: Build Next.js (Vercel / next start)
+        run: yarn build
+
+      - name: Build Cloudflare Workers (vinext)
+        run: yarn build:vinext
+
+      - name: Testes da saída dos builds
+        run: yarn test:build
+
+      - name: Valida o deploy na Cloudflare sem publicar
+        run: yarn vinext-cloudflare deploy --dry-run

@@ -47,8 +47,8 @@
 	max-width: 52ch;
 }
 
-.rv-participe__aviso {
-	margin-top: 2.2rem;
+.rv-participe .rv-participe__aviso {
+	margin-block: 2.2rem 1rem;
 	padding: 1rem 1.2rem;
 	border-left: 4px solid var(--rv-amarelo);
 	background: #fff9e3;
@@ -57,9 +57,16 @@
 	font-size: 1rem;
 }
 
+.rv-participe__acoes {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
 .rv-participe__lateral {
 	display: grid;
-	gap: 1.2rem;
+	gap: 1rem;
 }
 
 .rv-caixa-info {
@@ -78,8 +85,8 @@
 }
 
 .rv-caixa-info--escura {
-	background: var(--rv-noite);
-	color: #dadaf0;
+	background: linear-gradient(120deg, #031d30fa, #031d30b8), url('/campo/curso-2019.webp') center / cover;
+	color: #e6f1f4;
 	border-color: var(--rv-noite);
 }
 

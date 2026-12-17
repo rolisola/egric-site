@@ -1,15 +1,20 @@
 'use client';
 
+import { ACERVO } from '../../content/diario';
+import { LuChevronRight, LuCamera } from 'react-icons/lu';
 import Link from 'next/link';
 import '../../styles/fonts.css';
 import './pagina.css';
 
-export const PaginaCabecalho = ({ eyebrow, titulo, lead }) => (
-	<header className="rv-pagina__cabecalho">
+export const PaginaCabecalho = ({ eyebrow, titulo, lead, imagem }) => (
+	<header className="rv-pagina__cabecalho" style={{ '--cena': `url("${ACERVO[imagem].foto}")` }}>
 		<div className="rv-wrap">
-			<p className="rv-pagina__eyebrow">{eyebrow}</p>
+			<p className="rv-pagina__trilha"><Link href="/">Início</Link><LuChevronRight aria-hidden="true" />{eyebrow}</p>
 			<h1>{titulo}</h1>
 			<p className="rv-intro">{lead}</p>
+			<a className="rv-pagina__credito" target="_blank" rel="noopener noreferrer" href={ACERVO[imagem].fonte}>
+				<LuCamera aria-hidden="true" /> {ACERVO[imagem].titulo} · {ACERVO[imagem].credito}
+			</a>
 		</div>
 	</header>
 );
@@ -33,6 +38,15 @@ export const PaginaTexto = ({ paragrafos }) => (
 			<p key={paragrafo}>{paragrafo}</p>
 		))}
 	</div>
+);
+
+export const PaginaLegal = ({ titulo, lead, imagem, children }) => (
+	<article className="rv-pagina rv-pagina--legal">
+		<PaginaCabecalho eyebrow="Informações legais" titulo={titulo} lead={lead} imagem={imagem} />
+		<div className="rv-wrap rv-secao">
+			<div className="rv-pagina__texto">{children}</div>
+		</div>
+	</article>
 );
 
 export const PaginaChamada = ({ titulo, texto, rotulo, to, href }) => {

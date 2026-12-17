@@ -1,11 +1,16 @@
 .contato-card.card {
-	padding: 36px;
+	position: relative;
+	overflow: hidden;
+	padding: clamp(1.25rem, 3vw, 2.6rem);
+	background: var(--rv-noite-2);
+	color: white;
+	border-radius: 20px;
 }
 
 .contato-grid {
 	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 20px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: .5rem 1.25rem;
 }
 
 .contato-campo {
@@ -15,7 +20,8 @@
 	min-width: 0;
 }
 
-.contato-campo--full {
+.contato-campo--full,
+.contato-campo:has(input[type=tel]) {
 	grid-column: 1 / -1;
 }
 
@@ -35,7 +41,7 @@
 	font-size: 1rem;
 	color: var(--egric-white);
 	background: rgba(var(--egric-charcoal-rgb), 0.35);
-	border: 1px solid rgba(255, 255, 255, 0.18);
+	border: 1px solid rgba(255, 255, 255, 0.42);
 	border-radius: 10px;
 	transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -48,7 +54,7 @@
 
 .contato-campo input::placeholder,
 .contato-campo textarea::placeholder {
-	color: rgba(255, 255, 255, 0.45);
+	color: rgba(255, 255, 255, 0.68);
 }
 
 .contato-campo input:focus,
@@ -120,7 +126,7 @@
 	margin-top: 24px;
 }
 
-.contato-acoes .btn:disabled {
+.contato-acoes .rv-botao:disabled {
 	opacity: 0.6;
 	cursor: not-allowed;
 	transform: none;
@@ -130,6 +136,11 @@
 .contato-privacidade {
 	font-size: 0.85rem;
 	color: rgba(255, 255, 255, 0.65);
+}
+
+.contato-privacidade a {
+	color: var(--egric-white);
+	text-decoration: underline;
 }
 
 .contato-sucesso {
@@ -166,8 +177,15 @@
 }
 
 @media (max-width: 480px) {
-	.contato-acoes .btn {
+	.contato-acoes .rv-botao {
 		width: 100%;
 		justify-content: center;
+	}
+}
+
+@media (max-width: 400px) {
+	.contato-captcha {
+		transform-origin: left;
+		transform: scale(.78);
 	}
 }

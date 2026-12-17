@@ -16,27 +16,6 @@
 	gap: 0.5rem;
 }
 
-.rv-chip {
-	min-height: 44px;
-	padding: 0.55rem 1.05rem;
-	border-radius: 999px;
-	border: 1.5px solid var(--rv-indigo);
-	background: transparent;
-	color: var(--rv-indigo-900);
-	font: 700 0.95rem/1.2 var(--rv-sans);
-	cursor: pointer;
-	transition: background-color 0.2s, color 0.2s;
-}
-
-.rv-chip:hover {
-	background: rgba(104, 104, 176, 0.1);
-}
-
-.rv-chip[aria-pressed='true'] {
-	background: var(--rv-indigo);
-	color: #fff;
-}
-
 .rv-expedicoes__linha {
 	position: relative;
 	margin-top: 3rem;
@@ -48,7 +27,7 @@
 	padding: 22px 0 1.2rem;
 	display: grid;
 	grid-auto-flow: column;
-	grid-auto-columns: minmax(270px, 310px);
+	grid-auto-columns: max(285px, 33.333%);
 	overflow-x: auto;
 	scroll-snap-type: x mandatory;
 	scrollbar-width: thin;
@@ -58,6 +37,8 @@
 
 .rv-expedicoes__lista li {
 	position: relative;
+	display: flex;
+	flex-direction: column;
 	scroll-snap-align: start;
 	padding: 2.1rem 2rem 0.5rem 0;
 	border-top: 2px dashed var(--rv-indigo);
@@ -109,7 +90,45 @@
 	color: var(--rv-indigo);
 }
 
-.rv-expedicoes__lista p:last-child {
+.rv-expedicoes__lista .rv-foto, .rv-expedicoes__post {
+	margin-top: auto;
+	aspect-ratio: 1.85;
+}
+
+.rv-expedicoes__post {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-end;
+	padding: 1rem;
+	border-radius: 16px;
+	background: linear-gradient(transparent, #021727f5), var(--capa) center / cover;
+	color: #fff;
+	font-size: 1rem;
+}
+
+.rv-expedicoes__post span {
+	font-weight: 700;
+}
+
+.rv-expedicoes__post svg {
+	vertical-align: middle;
+}
+
+.rv-expedicoes__post:hover span {
+	text-decoration: underline;
+}
+
+.rv-expedicoes__post small {
+	color: #d6e8ec;
+}
+
+.rv-expedicoes__lista .rv-foto img {
+	object-position: center 65%;
+}
+
+.rv-expedicoes__lista p:not(.rv-expedicoes__local) {
+	padding-bottom: 1rem;
 	margin: 0;
 	font-size: 1rem;
 }
@@ -121,34 +140,7 @@
 	margin-top: 1rem;
 }
 
-.rv-redondo {
-	width: 48px;
-	height: 48px;
-	border-radius: 50%;
-	display: grid;
-	place-items: center;
-	border: 1.5px solid var(--rv-indigo);
-	background: transparent;
-	color: var(--rv-indigo-900);
-	cursor: pointer;
-	transition: background-color 0.2s;
-}
-
-.rv-redondo:hover {
-	background: rgba(104, 104, 176, 0.12);
-}
-
-.rv-redondo:disabled {
-	opacity: 0.35;
-	cursor: default;
-}
-
-.rv-redondo svg {
-	width: 22px;
-	height: 22px;
-}
-
-.rv-expedicoes__contagem {
+.rv-expedicoes__navegacao .rv-expedicoes__contagem {
 	margin: 0 0 0 auto;
 	font-size: 0.95rem;
 	color: var(--rv-grafite-2);
@@ -156,8 +148,8 @@
 
 @media (max-width: 760px) {
 	.rv-expedicoes__lista {
-		grid-auto-flow: row;
-		grid-auto-columns: auto;
+		display: block;
+		scroll-snap-type: none;
 		overflow: visible;
 		padding: 0 0 0 6px;
 	}

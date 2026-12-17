@@ -11,7 +11,9 @@ const Manifesto = () => (
 					<p>Proteger o patrimônio espeleológico é também o que nos constitui enquanto espeleólogos e espeleólogas.</p>
 				</blockquote>
 				<figcaption>
-					<b>EGRIC</b>, no Dia Nacional da Espeleologia, 1º de novembro de 2026
+					<a href="https://www.instagram.com/p/DfN2_u0RT0B/" target="_blank" rel="noopener noreferrer">
+						<b>EGRIC</b>, no Dia Nacional da Espeleologia, 1º de novembro de 2026
+					</a>
 				</figcaption>
 			</div>
 		</figure>

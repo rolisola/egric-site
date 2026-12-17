@@ -3,13 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=26.0.0"
   },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "test": "vitest run",
+    "test:build": "node scripts/test-build.mjs",
     "dev:vinext": "vite dev --port 3001",
     "build:vinext": "vite build",
     "start:vinext": "vite preview",
@@ -17,22 +19,23 @@
   },
   "dependencies": {
     "@vinext/cloudflare": "1.5.1",
-    "next": "16.5.1",
+    "next": "16.5.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-icons": "5.7.0",
     "react-server-dom-webpack": "19.3.1",
-    "vinext": "1.4.8"
+    "vinext": "1.4.9"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "2.0.3",
-    "@eslint/js": "^9.36.0",
     "@vitejs/plugin-react": "6.3.1",
     "@vitejs/plugin-rsc": "0.5.41",
     "cf": "1.1.0",
-    "eslint": "^10.16.0",
-    "eslint-config-next": "16.5.1",
-    "vite": "8.3.0"
+    "eslint": "^10.17.0",
+    "eslint-config-next": "16.5.2",
+    "typescript": "6.0.3",
+    "vite": "8.4.4",
+    "vitest": "5.1.2"
   },
   "packageManager": "yarn@4.19.0",
   "type": "module"

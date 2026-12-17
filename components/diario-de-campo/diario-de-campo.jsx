@@ -1,107 +1,71 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa';
-import IlustracaoCaverna from './ilustracao-caverna';
-import './diario-de-campo.css';
+import { useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import { LuArrowUpRight, LuClapperboard, LuMaximize2, LuPlus } from 'react-icons/lu';
 import { REGISTROS } from '../../content/diario';
+import { fotoDeRegistro } from '../../lib/fotos';
+import useVisor from '../../hooks/useVisor';
+import { Visor } from '../visor/visor';
+import '../visor/grade-de-fotos.css';
+import './diario-de-campo.css';
 
-const legendaDoRegistro = (registro) => {
-	if (registro.foto && registro.credito) return `${registro.descricao} Foto: ${registro.credito}.`;
-	if (registro.foto) return registro.descricao;
-	return `${registro.descricao} Ilustração provisória, a foto entra em breve.`;
-};
+const TEMAS = ['Todas', ...new Set(REGISTROS.map(({ tema }) => tema))];
+const DESTAQUES = REGISTROS.slice(0, 6);
+const LOTE = 12;
 
-const Arte = ({ registro, indice }) => {
-	if (registro.foto) return <img src={registro.foto} alt={`${registro.titulo}. ${registro.descricao}`} loading="lazy" />;
-	return <IlustracaoCaverna cena={registro.cena} semente={101 + indice * 37} />;
-};
-
-const DiarioDeCampo = () => {
-	const [aberto, setAberto] = useState(null);
-	const caixaRef = useRef(null);
-
-	const abrir = (indice) => {
-		setAberto(indice);
-		caixaRef.current?.showModal();
-	};
-
-	const fechar = () => caixaRef.current?.close();
-
-	const mudar = (passo) => setAberto((atual) => (atual + passo + REGISTROS.length) % REGISTROS.length);
-
-	const aoTeclar = (evento) => {
-		if (evento.key === 'ArrowRight') mudar(1);
-		if (evento.key === 'ArrowLeft') mudar(-1);
-	};
-
-	const aoClicarNoFundo = (evento) => {
-		if (evento.target === caixaRef.current) fechar();
-	};
-
-	const registroAberto = aberto === null ? null : REGISTROS[aberto];
+const DiarioDeCampo = ({ completo = false }) => {
+	const [filtro, setFiltro] = useState('Todas');
+	const [limite, setLimite] = useState(LOTE);
+	const { aberto, abrir, fechar } = useVisor();
+	const registros = completo ? REGISTROS.filter(({ tema }) => filtro === 'Todas' || tema === filtro) : DESTAQUES;
+	const visiveis = registros.slice(0, limite);
 
 	return (
-		<section className="rv-secao rv-diario" id="galeria" aria-labelledby="rv-diario-titulo">
+		<section className="rv-secao rv-diario" id={completo ? 'registros' : 'galeria'} aria-labelledby="rv-diario-titulo">
 			<div className="rv-wrap">
-				<h2 id="rv-diario-titulo">Diário de campo</h2>
-				<p className="rv-intro">Registros das atividades do grupo. Toque em um registro para ampliar.</p>
-
-				<div className="rv-galeria">
-					{REGISTROS.map((registro, indice) => (
-						<button
-							key={registro.titulo}
-							type="button"
-							className={`rv-galeria__item${indice === 0 ? ' rv-galeria__item--destaque' : ''}`}
-							onClick={() => abrir(indice)}
-							aria-label={`Ampliar: ${registro.titulo}`}
-						>
-							<span className="rv-galeria__midia">
-								<Arte registro={registro} indice={indice} />
-							</span>
-							{registro.foto ? null : <span className="rv-galeria__selo">Ilustração</span>}
+				<div className="rv-diario__cabecalho">
+					<h2 id="rv-diario-titulo">{completo ? 'Registros de campo' : 'Diário de campo'}</h2>
+					{completo ? (
+						<a className="rv-link" href="#videos"><LuClapperboard aria-hidden="true" /> Ver vídeos</a>
+					) : (
+						<Link className="rv-link" href="/galeria">Ver galeria <LuArrowUpRight aria-hidden="true" /></Link>
+					)}
+				</div>
+				{completo && (
+					<div className="rv-diario__filtros" role="group" aria-label="Filtrar fotografias">
+						{TEMAS.map((tema) => (
+							<button key={tema} type="button" className="rv-chip" aria-pressed={tema === filtro}
+								onClick={() => { setFiltro(tema); setLimite(LOTE); }}>
+								{tema}
+							</button>
+						))}
+						<span role="status">{visiveis.length} de {registros.length} fotos</span>
+					</div>
+				)}
+				<div className={`rv-galeria${completo ? ' rv-galeria--completa' : ''}`}>
+					{visiveis.map((item, indice) => (
+						<button key={item.cena} type="button" className="rv-galeria__item"
+							onClick={(evento) => abrir(indice, evento)} aria-label={`Ampliar ${item.titulo}`} aria-haspopup="dialog">
+							<Image src={item.foto} alt={item.descricao} unoptimized fill data-cena={item.cena} />
+							<LuMaximize2 className="rv-foto__ampliar" aria-hidden="true" />
 							<span className="rv-galeria__legenda">
-								<b>{registro.titulo}</b>
-								{indice === 0 ? <span>{registro.descricao}</span> : null}
+								<span>{item.tema} · {item.ano}</span>
+								<b>{item.titulo}</b>
 							</span>
 						</button>
 					))}
 				</div>
+				{visiveis.length < registros.length && (
+					<button className="rv-botao rv-botao--contorno" type="button" onClick={() => setLimite(limite + LOTE)}>
+						<LuPlus aria-hidden="true" /> Ver mais fotos
+					</button>
+				)}
 			</div>
-
-			<dialog
-				ref={caixaRef}
-				className="rv-caixa"
-				aria-labelledby="rv-caixa-titulo"
-				onClick={aoClicarNoFundo}
-				onKeyDown={aoTeclar}
-				onClose={() => setAberto(null)}
-			>
-				{registroAberto ? (
-					<div className="rv-caixa__conteudo">
-						<div className="rv-caixa__midia">
-							<Arte registro={registroAberto} indice={aberto} />
-						</div>
-						<div className="rv-caixa__barra">
-							<div>
-								<h3 id="rv-caixa-titulo">{registroAberto.titulo}</h3>
-								<p>{legendaDoRegistro(registroAberto)}</p>
-							</div>
-							<div className="rv-caixa__controles">
-								<button type="button" className="rv-redondo rv-redondo--claro" onClick={() => mudar(-1)} aria-label="Registro anterior">
-									<FaChevronLeft aria-hidden="true" />
-								</button>
-								<button type="button" className="rv-redondo rv-redondo--claro" onClick={() => mudar(1)} aria-label="Próximo registro">
-									<FaChevronRight aria-hidden="true" />
-								</button>
-								<button type="button" className="rv-redondo rv-redondo--claro" onClick={fechar} aria-label="Fechar">
-									<FaTimes aria-hidden="true" />
-								</button>
-							</div>
-						</div>
-					</div>
-				) : null}
-			</dialog>
+			{aberto !== null && (
+				<Visor fotos={registros.map(fotoDeRegistro)} inicial={aberto} aoFechar={fechar} rotulo="Diário de campo" />
+			)}
 		</section>
 	);
 };

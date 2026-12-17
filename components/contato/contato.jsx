@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { FaPaperPlane, FaCheckCircle } from 'react-icons/fa';
 import { LIMITES, mascararTelefone, normalizar, validar } from '../../lib/contato';
@@ -196,7 +197,7 @@ const Contato = () => {
 				<FaCheckCircle className="contato-sucesso__icone" aria-hidden="true" />
 				<h3>Mensagem enviada!</h3>
 				<p>Obrigado pelo contato. Responderemos assim que possível pelo e-mail informado.</p>
-				<button type="button" className="btn btn-secondary" onClick={() => setStatus('idle')}>
+				<button type="button" className="rv-botao rv-botao--claro" onClick={() => setStatus('idle')}>
 					Enviar outra mensagem
 				</button>
 			</div>
@@ -240,11 +241,14 @@ const Contato = () => {
 			) : null}
 
 			<div className="contato-acoes">
-				<button type="submit" className="btn btn-primary" disabled={enviando || captchaIndisponivel}>
+				<button type="submit" className="rv-botao rv-botao--claro" disabled={enviando || captchaIndisponivel}>
 					<FaPaperPlane aria-hidden="true" /> {enviando ? 'Enviando…' : 'Enviar mensagem'}
 				</button>
 				<span className="contato-privacidade">
-					Usamos seus dados apenas para responder ao seu contato.
+					Usamos seus dados para responder e prevenir spam.{' '}
+					<Link href="/privacidade" target="_blank" rel="noopener noreferrer" aria-label="Política de Privacidade (abre em nova aba)">
+						Política de Privacidade
+					</Link>
 				</span>
 			</div>
 		</form>

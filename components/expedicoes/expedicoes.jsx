@@ -2,16 +2,42 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { FaChevronLeft, FaChevronRight, FaMapMarkerAlt } from 'react-icons/fa';
+import { LuArrowUpRight } from 'react-icons/lu';
+import { ACERVO } from '../../content/diario';
+import { FotoDeCampo } from '../diario-de-campo/foto-de-campo';
 import './expedicoes.css';
 
 const TRABALHOS = [
-	{ tipo: 'exploracao', data: '2026-02', quando: 'Fevereiro', titulo: 'Parque Estadual Intervales', local: 'Vale do Ribeira, SP', texto: 'Atividades de campo em cavernas do parque.' },
-	{ tipo: 'formacao', data: '2026-03-10', quando: '10 de março', titulo: 'Lançamento do Projeto Arapongas', local: 'Biblioteca da UNESP, Rio Claro', texto: 'Apresentação de “Arapongas: uma nova fronteira de exploração espeleológica”, com exposição especial no saguão da biblioteca.' },
-	{ tipo: 'formacao', data: '2026-04-10', quando: '10 a 12 de abril', titulo: 'Curso de Introdução à Espeleologia', local: 'UNESP, Rio Claro', texto: 'Três dias sobre formação de cavernas, segurança, biologia subterrânea e conservação ambiental.' },
-	{ tipo: 'exploracao', data: '2026-05', quando: 'Maio', titulo: 'Primeiro campo do Projeto Arapongas', local: 'Edital Ampliando Rotas', texto: 'Prospecção de cavidades e atividades verticais no Abismo do Suíno, na primeira expedição do projeto.' },
-	{ tipo: 'exploracao', data: '2026-09', quando: 'Setembro', titulo: 'Expedição subaquática', local: 'Minas Gerais', texto: 'Espeleomergulho ao lado de parceiros do Espeleo Mergulho Voluntário (EMV).' },
-	{ tipo: 'exploracao', data: '2026', quando: '2026', titulo: 'PETAR', local: 'Vale do Ribeira, SP', texto: 'Trabalhos no Parque Estadual Turístico do Alto Ribeira.' },
-	{ tipo: 'exploracao', data: '2026', quando: '2026', titulo: 'Intercâmbio técnico', local: 'Bahia', texto: 'Troca de técnicas e experiências com espeleólogos baianos.' },
+	{
+		tipo: 'exploracao', data: '2026-01', quando: 'Janeiro', titulo: 'Intercâmbio técnico', local: 'Iraquara, BA',
+		foto: 'iraquara', texto: 'Voluntários do EGRIC, SAGA, GPS e SBAE se reuniram para explorar as passagens submersas de Iraquara.',
+	},
+	{
+		tipo: 'exploracao', data: '2026-01', quando: 'Janeiro', titulo: 'Parque Estadual Intervales', local: 'Vale do Ribeira, SP',
+		foto: 'fendao', texto: 'Na Gruta do Fendão, Yolanda Portella registrou os paredões que se erguem acima da equipe.',
+	},
+	{
+		tipo: 'formacao', data: '2026-03-10', quando: '10 de março', titulo: 'Lançamento do Projeto Arapongas', local: 'Biblioteca da UNESP, Rio Claro',
+		capa: 'mapas', post: 'DU8wbEnkQHb', link: 'Conheça a equipe e a proposta',
+		texto: 'Após o primeiro lugar no edital Ampliando Rotas 2, o grupo apresentou o plano de exploração do Vale do Ribeira e organizou uma exposição na biblioteca.',
+	},
+	{
+		tipo: 'formacao', data: '2026-04-10', quando: '10 a 12 de abril', titulo: 'Curso de Introdução à Espeleologia', local: 'UNESP, Rio Claro',
+		capa: 'curso-2019', post: 'DWr94ylEaZA', link: 'Ver a programação de 2026',
+		texto: 'Três dias sobre formação de cavernas, segurança, biologia subterrânea e conservação ambiental.',
+	},
+	{
+		tipo: 'exploracao', data: '2026-04', quando: 'Abril', titulo: 'Topografia e espeleomergulho', local: 'Pains, MG',
+		foto: 'topografia-pains', texto: 'O trabalho reuniu equipes de Pains, Brasília, Rio Claro e da Bahia para medir e explorar trechos secos e alagados.',
+	},
+	{
+		tipo: 'exploracao', data: '2026-05', quando: 'Maio', titulo: 'Primeiro campo do Projeto Arapongas', local: 'Vale do Ribeira, SP',
+		foto: 'suino', texto: 'No início de maio, a equipe saiu em busca de cavidades na mata e realizou atividades verticais no Abismo do Suíno.',
+	},
+	{
+		tipo: 'exploracao', data: '2026-09', quando: 'Setembro', titulo: 'Expedição subaquática', local: 'Pains, MG',
+		foto: 'carga', texto: 'O primeiro dia foi de transporte de equipamentos. Voluntários do EPA, EGRIC e EMV se revezaram entre o apoio em terra e o mergulho.',
+	},
 ];
 
 const FILTROS = [
@@ -39,10 +65,10 @@ const Expedicoes = () => {
 	useEffect(() => {
 		const lista = listaRef.current;
 		lista?.scrollTo({ left: 0 });
-		const temporizador = setTimeout(atualizarSetas, 350);
+		const quadro = requestAnimationFrame(atualizarSetas);
 		window.addEventListener('resize', atualizarSetas);
 		return () => {
-			clearTimeout(temporizador);
+			cancelAnimationFrame(quadro);
 			window.removeEventListener('resize', atualizarSetas);
 		};
 	}, [filtro]);
@@ -88,6 +114,13 @@ const Expedicoes = () => {
 									{trabalho.local}
 								</p>
 								<p>{trabalho.texto}</p>
+								{trabalho.foto ? <FotoDeCampo cena={trabalho.foto} /> : (
+									<a className="rv-expedicoes__post" href={`https://www.instagram.com/p/${trabalho.post}/`} target="_blank" rel="noopener noreferrer"
+										style={{ '--capa': `url("${ACERVO[trabalho.capa].foto}")` }}>
+										<span>{trabalho.link} <LuArrowUpRight aria-hidden="true" /></span>
+										<small>Foto de campo · {ACERVO[trabalho.capa].ano}</small>
+									</a>
+								)}
 							</li>
 						))}
 					</ol>

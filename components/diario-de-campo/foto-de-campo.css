@@ -1,0 +1,50 @@
+.rv-foto {
+	display: block;
+	position: relative;
+	overflow: hidden;
+	width: 100%;
+	aspect-ratio: 1.4;
+	border-radius: 16px;
+	background: var(--rv-noite-2);
+	cursor: zoom-in;
+}
+
+.rv-foto img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform .55s ease;
+}
+
+.rv-foto:hover img {
+	transform: scale(1.045);
+}
+
+.rv-foto__ampliar {
+	position: absolute;
+	inset: 1rem 1rem auto auto;
+	padding: .6rem;
+	width: 38px;
+	height: 38px;
+	border-radius: 50%;
+	background: #02192994;
+	color: #fff;
+}
+
+.rv-foto__legenda {
+	position: absolute;
+	inset: auto 0 0;
+	background: linear-gradient(transparent, #021926ea);
+	padding: 4rem 1.5rem 1.5rem;
+	color: white;
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	text-align: left;
+}
+
+.rv-foto__legenda svg {
+	color: var(--rv-amarelo);
+	flex: none;
+}

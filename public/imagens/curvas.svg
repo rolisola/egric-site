@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none" stroke="#77c3d6" stroke-width="1.1">
+<defs>
+  <path id="nivel" d="M-200 -55 C50 -80 -10 106 116 105 S220 176 301 183 S400 147 458 230 S454 310 628 334 S790 410 921 440"/>
+  <g id="grupo">
+    <use href="#nivel"/>
+    <use href="#nivel" transform="translate(-9 9)"/>
+    <use href="#nivel" transform="translate(-17 17)"/>
+    <use href="#nivel" transform="translate(-24 25)"/>
+    <use href="#nivel" transform="translate(-33 32)"/>
+  </g>
+</defs>
+<use href="#grupo" transform="translate(135 -80)"/>
+<use href="#grupo" transform="translate(90 -40)"/>
+<use href="#grupo" transform="translate(45 0)"/>
+<use href="#grupo" transform="translate(0 40)"/>
+<use href="#grupo" transform="translate(-45 80)"/>
+<use href="#grupo" transform="translate(-90 120)"/>
+<use href="#grupo" transform="translate(-135 160)"/>
+<use href="#grupo" transform="translate(-180 200)"/>
+<use href="#grupo" transform="translate(-225 240)"/>
+<use href="#grupo" transform="translate(-270 280)"/>
+</svg>

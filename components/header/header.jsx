@@ -1,74 +1,98 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
-import useCompactOnScroll from '../../hooks/useCompactOnScroll';
-import logoBranco from "../../assets/img/logo_atual_branco.png";
+import Image from 'next/image';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { LuArrowUpRight, LuMenu, LuX } from 'react-icons/lu';
 import './header.css';
 
+const paginas = [
+	['/', 'Início'],
+	['/aboutus', 'O EGRIC'],
+	['/espeleologia', 'Espeleologia'],
+	['/cursos', 'Cursos'],
+	['/cartilhas', 'Cartilhas'],
+	['/galeria', 'Galeria'],
+	['/acervo', 'Acervo'],
+	['/comissoes', 'Comissões'],
+];
+
 const Header = () => {
-	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+	const caminho = usePathname();
+	const [aberto, setAberto] = useState(false);
+	const alternador = useRef(null);
+	const [rolou, setRolou] = useState(false);
 
-	// compact: ao rolar para baixo o header fica mais baixo; ao rolar para cima volta ao normal.
-	// scrolled: fora do topo o fundo fica translúcido (exceto com o menu mobile aberto).
-	// As alturas ficam no CSS (--header-height / --header-height-compact).
-	const { compact, scrolled } = useCompactOnScroll({
-		offset: 40,
-		disabled: mobileMenuOpen,
-	});
+	// Tamanho fixo em todas as páginas; só o fundo muda ao sair do topo.
+	useEffect(() => {
+		const aoRolar = () => setRolou(window.scrollY > 0);
+		aoRolar();
+		window.addEventListener('scroll', aoRolar, { passive: true });
+		return () => window.removeEventListener('scroll', aoRolar);
+	}, []);
 
-	const toggleMobileMenu = () => {
-		setMobileMenuOpen(!mobileMenuOpen);
+	useEffect(() => {
+		if (!aberto) return;
+		const telaMovel = window.matchMedia('(max-width: 1000px)');
+		const aoMudarLayout = () => setAberto(false);
+		telaMovel.addEventListener('change', aoMudarLayout);
+		return () => telaMovel.removeEventListener('change', aoMudarLayout);
+	}, [aberto]);
+
+	const fechar = () => setAberto(false);
+
+	// Na própria página, o clique só volta ao topo; em outra página segue o link normal.
+	const irPara = (url, evento) => {
+		fechar();
+		if (caminho !== url) return;
+		evento.preventDefault();
+		window.scrollTo({ top: 0, behavior: 'smooth' });
 	};
 
-	const closeMobileMenu = () => {
-		setMobileMenuOpen(false);
-		window.scrollTo({ top: 0, behavior: 'smooth' });
+	const aoTeclar = (evento) => {
+		if (aberto && evento.key === 'Escape') {
+			fechar();
+			alternador.current.focus();
+		}
 	};
 
 	return (
 		<header
-			className={[
-				'header',
-				compact && 'header--compact',
-				scrolled && 'header--scrolled',
-				mobileMenuOpen && 'header--menu-open',
-			].filter(Boolean).join(' ')}
+			className={['header', rolou && 'header--scrolled', aberto && 'header--menu-open'].filter(Boolean).join(' ')}
+			onKeyDown={aoTeclar}
+			onBlur={(evento) => {
+				if (!evento.currentTarget.contains(evento.relatedTarget)) fechar();
+			}}
 		>
 			<div className="header-container">
-				<div className="logo">
-					<Link href="/" onClick={closeMobileMenu}>
-						<img src={logoBranco.src} alt="EGRIC Logo" width={logoBranco.width} height={logoBranco.height} />
-					</Link>
-				</div>
-
-				{/* Botão hambúrguer para mobile */}
-				<button 
-					className={`mobile-menu-toggle ${mobileMenuOpen ? 'active' : ''}`}
-					onClick={toggleMobileMenu}
-					aria-label={mobileMenuOpen ? 'Fechar menu' : 'Abrir menu'}
-					aria-expanded={mobileMenuOpen}
-					aria-controls="menu-principal"
-					type="button"
-				>
-					<span></span>
-					<span></span>
-					<span></span>
+				<Link href="/" onClick={(evento) => irPara('/', evento)} aria-label="EGRIC, início" className="logo">
+					<Image src="/imagens/egric.webp" unoptimized alt="Espeleo Grupo Rio Claro" width={330} height={211} />
+				</Link>
+				<button type="button" className="mobile-menu-toggle" ref={alternador}
+					onClick={(evento) => {
+						evento.currentTarget.focus({ preventScroll: true });
+						setAberto(!aberto);
+					}} aria-expanded={aberto}
+					aria-label={aberto ? 'Fechar menu' : 'Abrir menu'} aria-controls="menu-principal">
+					{aberto ? <LuX /> : <LuMenu />}
 				</button>
-
-				{/* Menu de navegação */}
-				<nav id="menu-principal" aria-label="Principal" className={`navbar ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-					<Link href="/" className="nav-link" onClick={closeMobileMenu}>INÍCIO</Link>
-					<Link href="/aboutus" className="nav-link" onClick={closeMobileMenu}>EGRIC</Link>
-					<Link href="/espeleologia" className="nav-link" onClick={closeMobileMenu}>ESPELEOLOGIA</Link>
-					<Link href="/cursos" className="nav-link" onClick={closeMobileMenu}>CURSOS</Link>
-					<Link href="/cartilhas" className="nav-link" onClick={closeMobileMenu}>CARTILHAS</Link>
-					<Link href="/galeria" className="nav-link" onClick={closeMobileMenu}>GALERIA</Link>
-					<Link href="/comissoes" className="nav-link" onClick={closeMobileMenu}>COMISSÕES</Link>
+				<nav id="menu-principal" aria-label="Principal" className="navbar">
+					{paginas.map(([url, nome]) => (
+						<Link key={url} href={url}
+							className="nav-link" onClick={(evento) => irPara(url, evento)} aria-current={caminho === url ? 'page' : undefined}>
+							{nome}
+						</Link>
+					))}
+					<Link href="/#contato" onClick={fechar} className="nav-link nav-link--contato">Contato</Link>
 				</nav>
+				<Link href="/#participe" className="header-participe" onClick={fechar}>
+					Participe <LuArrowUpRight aria-hidden="true" />
+				</Link>
 			</div>
+			{aberto && <div className="header-fundo" onClick={fechar} aria-hidden="true" />}
 		</header>
 	);
-}
+};
 
 export default Header;

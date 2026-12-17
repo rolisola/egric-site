@@ -21,7 +21,7 @@ const ScrollToHash = () => {
 
 		const id = decodeURIComponent(hash.slice(1));
 		const frame = window.requestAnimationFrame(() => {
-			document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+			document.getElementById(id)?.scrollIntoView({ block: 'start' });
 		});
 
 		return () => window.cancelAnimationFrame(frame);

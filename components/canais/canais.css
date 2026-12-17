@@ -1,4 +1,5 @@
 .rv-canais__email {
+	container-type: inline-size;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -7,9 +8,12 @@
 }
 
 .rv-canais__email a {
-	font: 600 clamp(1.15rem, 0.9rem + 1.1vw, 1.6rem) / 1.2 var(--rv-serif);
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font: 600 clamp(1.1rem, 6.75cqi, 1.6rem) / 1.2 var(--rv-serif);
 	color: var(--rv-indigo-900);
-	word-break: break-all;
+	overflow-wrap: anywhere;
 }
 
 .rv-canais__situacao {

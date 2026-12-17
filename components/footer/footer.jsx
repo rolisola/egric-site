@@ -1,201 +1,67 @@
-'use client';
-
-import React from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import logoBranco from '../../assets/img/logo_atual_branco.png';
+import { LuArrowUp, LuMail, LuMapPin, LuPhone } from 'react-icons/lu';
+import { FaFacebook, FaInstagram, FaYoutube, FaWhatsapp, FaGithub, FaLinkedin } from 'react-icons/fa';
+import { EMAIL, INSTAGRAM } from '../../content/paginas';
 import './footer.css';
-import {
-	FaFacebook,
-	FaInstagram,
-	FaYoutube,
-	FaWhatsapp,
-	FaEnvelope,
-	FaPhone,
-	FaMapMarkerAlt,
-	FaLinkedin,
-	FaGithub,
-	FaGlobe
-} from 'react-icons/fa';
 
-const Footer = () => {
-	const currentYear = new Date().getFullYear();
+const redes = [
+	['Instagram', INSTAGRAM, FaInstagram],
+	['Facebook', 'https://www.facebook.com/espeleologiaegric', FaFacebook],
+	['YouTube', 'https://www.youtube.com/@EGRICESPELEOGRUPORIOCLARO', FaYoutube],
+	['WhatsApp', 'https://wa.me/5519982641602', FaWhatsapp],
+];
 
-	const handleGoHomeTop = () => {
-		window.scrollTo({ top: 0, behavior: 'smooth' });
-	};
-
+export default function Footer() {
 	return (
-		<footer className="footer">
-			{/* Main Footer */}
-			<div className="footer-main">
-				<div className="footer-container">
-					{/* Seção Sobre o EGRIC */}
-					<div className="footer-section footer-about">
-						<h3>EGRIC</h3>
-						<p className="footer-description">
-							Espeleo Grupo Rio Claro - Dedicado à exploração, pesquisa e conservação
-							do patrimônio espeleológico brasileiro desde sua fundação.
-						</p>
-						<div className="footer-logo">
-							<Link
-								href="/"
-								onClick={handleGoHomeTop}
-								className="footer-logo-link"
-								aria-label="Ir para a página inicial"
-								title="Voltar ao início"
-							>
-								<img src={logoBranco.src} alt="EGRIC Logo" width={logoBranco.width} height={logoBranco.height} />
-							</Link>
+		<footer className="rodape">
+			<div className="rv-wrap">
+				<div className="rodape__grade">
+					<div>
+						<Link href="/" aria-label="EGRIC, ir para a página inicial">
+							<Image src="/imagens/egric.webp" width={156} height={100} alt="Espeleo Grupo Rio Claro" unoptimized />
+						</Link>
+						<div className="rodape__redes">
+							{redes.map(([nome, href, Icone]) => (
+								<a key={nome} href={href} target="_blank" rel="noopener noreferrer" aria-label={nome}><Icone /></a>
+							))}
 						</div>
 					</div>
-
-					{/* Seção Contato */}
-					<div className="footer-section footer-contact">
-						<h3>Contato</h3>
-						<ul className="contact-list">
-							<li>
-								<FaMapMarkerAlt className="footer-icon" />
-								<a
-									href="https://maps.app.goo.gl/LqhKgZtp4CEbsiyk6"
-									target="_blank"
-									rel="noopener noreferrer"
-									title="Ver no Google Maps"
-								>
-									Av. 24 A, 1515 - Bela Vista, Rio Claro - SP, CEP 13506-900
-								</a>
-							</li>
-							<li>
-								<FaEnvelope className="footer-icon" />
-								<a href="mailto:egric.espeleogrupo@gmail.com">egric.espeleogrupo@gmail.com</a>
-							</li>
-							<li>
-								<FaPhone className="footer-icon" />
-								<a href="tel:+55 19 98264-1602">(19) 98264-1602</a>
-							</li>
-							<li>
-								<FaWhatsapp className="footer-icon" />
-								<a href="https://wa.me/5519982641602" target="_blank" rel="noopener noreferrer">
-									WhatsApp
-								</a>
-							</li>
-						</ul>
+					<nav aria-label="Rodapé">
+						<h2>Conheça o grupo</h2>
+						<Link href="/aboutus">O EGRIC</Link>
+						<Link href="/#expedicoes">Expedições</Link>
+						<Link href="/comissoes">Comissões</Link>
+						<Link href="/acervo">Acervo histórico</Link>
+						<Link href="/#participe">Como participar</Link>
+					</nav>
+					<div className="rodape__contato">
+						<h2><Link href="/#contato">Contato</Link></h2>
+						<a href="https://maps.app.goo.gl/LqhKgZtp4CEbsiyk6" target="_blank" rel="noopener noreferrer">
+							<LuMapPin /> Av. 24 A, 1515, Bela Vista, Rio Claro, SP<br />CEP 13506-900
+						</a>
+						<a href={`mailto:${EMAIL}`}><LuMail /> {EMAIL}</a>
+						<a href="tel:+5519982641602"><LuPhone /> (19) 98264-1602</a>
 					</div>
-
-					{/* Seção Redes Sociais */}
-					<div className="footer-section footer-social">
-						<h3>Redes Sociais</h3>
-						<p>Acompanhe nossas expedições e atividades</p>
-						<div className="social-links">
-							<a
-								href="https://www.facebook.com/espeleologiaegric"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="Facebook"
-								className="social-link facebook"
-							>
-								<FaFacebook />
-							</a>
-							<a
-								href="https://www.instagram.com/egric_sp"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="Instagram"
-								className="social-link instagram"
-							>
-								<FaInstagram />
-							</a>
-							<a
-								href="https://www.youtube.com/@EGRICESPELEOGRUPORIOCLARO"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="YouTube"
-								className="social-link youtube"
-							>
-								<FaYoutube />
-							</a>
-							<a
-								href="https://wa.me/5519982641602"
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label="WhatsApp"
-								className="social-link whatsapp"
-							>
-								<FaWhatsapp />
-							</a>
-						</div>
-					</div>
+					<a className="rodape__topo" href="#conteudo" aria-label="Voltar ao topo"><LuArrowUp /></a>
 				</div>
-			</div>
-
-			{/* Footer Bottom - Direitos Reservados */}
-			<div className="footer-bottom">
-				<div className="footer-container">
-					<div className="footer-bottom-content">
-						<p className="copyright">
-							&copy; {currentYear} EGRIC - Espeleo Grupo Rio Claro.{' '}
-							<br className="footer-break-mobile" />
-							Todos os direitos reservados.
-						</p>
-						<div className="footer-legal">
-							<a href="#privacidade">Política de Privacidade</a>
-							<span className="separator">|</span>
-							<a href="#termos">Termos de Uso</a>
-						</div>
+				<div className="rodape__creditos">
+					<div>
+						<span>© {new Date().getFullYear()} EGRIC — Espeleo Grupo Rio Claro. Todos os direitos reservados.</span>
+						<nav className="rodape__legal" aria-label="Informações legais">
+							<Link href="/privacidade">Política de Privacidade</Link>
+							<Link href="/termos">Termos de Uso</Link>
+							<Link href="/cookies">Política de Cookies</Link>
+						</nav>
 					</div>
-				</div>
-			</div>
-
-			{/* Developer Footer */}
-			<div className="footer-developer">
-				<div className="footer-container">
-					<div className="developer-content">
-						<p className="developer-text">
-							Desenvolvido com <span className="heart">♥</span> por
-							<br className="developer-break-mobile" />
-						</p>
-						<div className="developer-info">
-							<a
-								href="https://github.com/rolisola"
-								target="_blank"
-								rel="noopener noreferrer"
-								className="developer-link"
-							>
-								<FaGlobe className="dev-icon" />
-								<span className="developer-name">Vitor Rolisola</span>
-							</a>
-							<div className="developer-social">
-								<a
-									href="https://github.com/rolisola"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="GitHub do Desenvolvedor"
-									className="dev-social-link"
-								>
-									<FaGithub />
-								</a>
-								<a
-									href="https://linkedin.com/in/vitor-rolisola"
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label="LinkedIn do Desenvolvedor"
-									className="dev-social-link"
-								>
-									<FaLinkedin />
-								</a>
-								<a
-									href="mailto:dev.vitor.rolisola@gmail.com"
-									aria-label="Email do Desenvolvedor"
-									className="dev-social-link"
-								>
-									<FaEnvelope />
-								</a>
-							</div>
-						</div>
+					<div className="rodape__dev">
+						<span>Desenvolvido por</span>
+						<a href="https://github.com/rolisola" target="_blank" rel="noopener noreferrer">Vitor Rolisola <FaGithub /></a>
+						<a href="https://linkedin.com/in/vitor-rolisola" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Vitor Rolisola"><FaLinkedin /></a>
+						<a href="mailto:dev.vitor.rolisola@gmail.com" aria-label="E-mail de Vitor Rolisola"><LuMail /></a>
 					</div>
 				</div>
 			</div>
 		</footer>
 	);
-};
-
-export default Footer;
+}

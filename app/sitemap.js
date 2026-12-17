@@ -8,6 +8,10 @@ const rotas = [
 	{ caminho: '/cartilhas', prioridade: 0.8 },
 	{ caminho: '/comissoes', prioridade: 0.7 },
 	{ caminho: '/galeria', prioridade: 0.5 },
+	{ caminho: '/acervo', prioridade: 0.6 },
+	{ caminho: '/privacidade', prioridade: 0.3 },
+	{ caminho: '/termos', prioridade: 0.3 },
+	{ caminho: '/cookies', prioridade: 0.3 },
 ];
 
 export default function sitemap() {

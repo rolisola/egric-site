@@ -8,7 +8,7 @@ const PASSOS = [
 	{
 		titulo: 'Venha a uma reunião',
 		texto:
-			'Os encontros são semanais, às quartas-feiras, às 18h, na sala 6 do Bloco GII (IGCE) da UNESP, campus Rio Claro. A pauta é divulgada com antecedência e os membros podem sugerir novos assuntos.',
+			'Os encontros são quinzenais, em alguma sala do bloco didático do IB (Instituto de Biociências) da UNESP, campus Rio Claro. A sala não é fixa: a pauta e o local são divulgados com antecedência, e os membros podem sugerir novos assuntos.',
 	},
 	{
 		titulo: 'Conheça o grupo',
@@ -42,6 +42,12 @@ const Participe = () => (
 					<p className="rv-participe__aviso">
 						Data e local podem mudar ao longo do semestre. Antes de ir, confirme a próxima reunião pelo Instagram ou por e-mail.
 					</p>
+					<div className="rv-participe__acoes">
+						<a className="rv-botao rv-botao--claro" href="#contato">Falar com o grupo</a>
+						<a className="rv-link" href="https://maps.app.goo.gl/LqhKgZtp4CEbsiyk6" target="_blank" rel="noopener noreferrer">
+							Ver no mapa <FaArrowRight aria-hidden="true" />
+						</a>
+					</div>
 				</div>
 
 				<aside className="rv-participe__lateral" aria-label="Outras formas de participar">

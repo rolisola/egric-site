@@ -1,0 +1,330 @@
+.exploracao {
+	--recuo: max(var(--rv-gutter), 50vw - 100dvh + 2rem);
+	position: fixed;
+	width: 100%;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	overflow: hidden;
+	padding: 0;
+	border: 0;
+	margin: 0;
+	background: var(--rv-noite);
+	color: #fff;
+}
+
+.exploracao[open] {
+	display: flex;
+	flex-direction: column;
+	animation: entrada-lanterna .35s ease-out;
+}
+
+@keyframes entrada-lanterna {
+	from { opacity: 0; }
+}
+
+.exploracao__panorama {
+	position: absolute;
+	inset: 0;
+	container-type: size;
+	overflow: hidden;
+}
+
+.exploracao__cena {
+	/* A luz e os pontos usam as coordenadas da imagem original (1774 × 887). */
+	position: relative;
+	top: 50%;
+	left: 74%;
+	translate: -68% -50%;
+	width: 200cqh;
+	aspect-ratio: 2;
+	background: url('/imagens/grande-salao.webp') center / cover;
+	touch-action: none;
+}
+
+.exploracao__cena::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(circle at var(--luz-x, var(--alvo-x)) var(--luz-y, var(--alvo-y)), #fff6bf30, transparent 10vmax, #001222cc 25vmax),
+		linear-gradient(90deg, #021d30f2, transparent 55%);
+}
+
+.exploracao button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .6rem;
+	height: 46px;
+	min-width: 46px;
+	border: 1px solid #ffffff90;
+	border-radius: 90px;
+	background: #021626ab;
+	font-size: 1.12rem;
+	transition: background .2s, color .2s;
+}
+
+.exploracao button:hover, .exploracao .exploracao__ponto[aria-pressed=true] {
+	background: var(--rv-amarelo);
+	border-color: transparent;
+	color: var(--rv-noite);
+}
+
+.exploracao__ponto {
+	position: absolute;
+	translate: -50% -50%;
+	box-shadow: 0 0 0 7px #ffffff21;
+	z-index: 1;
+}
+
+.exploracao__ponto svg {
+	stroke-width: 2.5;
+	font-size: 1.35rem;
+}
+
+.exploracao__voo {
+	position: absolute;
+	width: 5%;
+	left: 75%;
+	fill: var(--rv-noite);
+	opacity: 0;
+	animation: voo 2s ease-out;
+	pointer-events: none;
+}
+
+.exploracao__voo path {
+	animation: asas .17s ease infinite alternate;
+	transform-origin: center;
+}
+
+@keyframes voo {
+	15%, 75% { opacity: 1; }
+	to { transform: translate(-30vw, -30vh) scale(1.8); }
+}
+
+@keyframes asas {
+	to { transform: scaleY(.4); }
+}
+
+.exploracao__sair {
+	position: absolute;
+	top: max(1.5rem, env(safe-area-inset-top));
+	right: max(var(--recuo), env(safe-area-inset-right));
+	padding-inline: 1.15rem;
+	z-index: 2;
+}
+
+.exploracao__guia {
+	position: relative;
+	margin: auto 0;
+	margin-left: max(var(--recuo), env(safe-area-inset-left));
+	padding-block: 1rem;
+	width: min(37%, 32rem);
+	max-height: 100%;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.exploracao__guia h2 {
+	color: white;
+	font-size: clamp(2.3rem, 3.7vw, 4.2rem);
+	margin-bottom: 1rem;
+}
+
+.exploracao__guia p {
+	color: #dbedf3;
+	max-width: 42ch;
+	font-size: clamp(1rem, 1.3vw, 1.25rem);
+}
+
+.exploracao__guia .exploracao__ajuda, .exploracao__acoes {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	color: var(--rv-amarelo);
+	font-size: 1rem;
+	font-weight: 700;
+}
+
+.exploracao .exploracao__alternar {
+	padding: 0 1rem;
+	font-size: 1rem;
+}
+
+.exploracao__foto {
+	position: absolute;
+	inset: 6rem var(--recuo) 2rem 48%;
+	margin: 0;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr) auto;
+	gap: 1rem;
+	text-align: center;
+}
+
+.exploracao__foto img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	animation: entrada-lanterna .35s ease-out;
+}
+
+.exploracao__foto figcaption {
+	line-height: 1.35;
+	text-wrap: balance;
+}
+
+.exploracao__foto a {
+	display: inline-block;
+	color: var(--rv-ciano);
+	font-size: .93rem;
+	text-decoration: underline;
+}
+
+.exploracao__acoes {
+	margin-top: 1.5rem;
+}
+
+@media (min-aspect-ratio: 9/5) {
+	.exploracao__cena {
+		left: 50%;
+		translate: -50% -50%;
+		mask-image: linear-gradient(90deg, transparent, black 15%, black 90%, transparent);
+	}
+
+	.exploracao__guia {
+		width: min(37%, 32rem, 80dvh);
+	}
+}
+
+@media (orientation: portrait) {
+	.exploracao__panorama {
+		position: relative;
+		flex: 1;
+		min-height: 0;
+	}
+
+	.exploracao__foto {
+		inset: max(4rem, env(safe-area-inset-top) + 3rem) var(--rv-gutter) 0;
+		gap: .5rem;
+	}
+
+	.exploracao__sair {
+		top: max(.625rem, env(safe-area-inset-top));
+	}
+
+	.exploracao__guia .exploracao__ajuda {
+		font-size: .9rem;
+		margin-bottom: .5rem;
+	}
+
+	.exploracao__cena {
+		width: min(200cqh, 300cqw);
+		left: 67%;
+		translate: -67% -50%;
+	}
+
+	.exploracao__guia {
+		flex: none;
+		width: min(100%, 46rem);
+		max-height: calc(100% - min(46dvh, 17rem));
+		margin: 0 auto;
+		padding: 1.25rem var(--rv-gutter) max(1.25rem, env(safe-area-inset-bottom));
+	}
+
+	.exploracao__guia h2 {
+		font-size: clamp(2rem, 5vw, 3rem);
+	}
+
+	.exploracao__guia p {
+		max-width: none;
+	}
+
+	.exploracao__acoes {
+		margin-top: 1rem;
+	}
+}
+
+@media (max-height: 700px) and (orientation: portrait),
+	(max-height: 540px) and (orientation: landscape) {
+	.exploracao__guia {
+		padding-block: .625rem max(.625rem, env(safe-area-inset-bottom));
+	}
+
+	.exploracao__guia .exploracao__ajuda {
+		display: none;
+	}
+
+	.exploracao__guia h2 {
+		font-size: 1.8rem;
+		margin-bottom: .4rem;
+	}
+
+	.exploracao__guia p {
+		font-size: 1rem;
+		line-height: 1.4;
+		margin-bottom: .75rem;
+	}
+
+	.exploracao__acoes {
+		margin-top: .6rem;
+	}
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+	.exploracao {
+		--recuo: max(3vw, 50vw - 100dvh + 1rem);
+	}
+
+	.exploracao__sair {
+		top: max(.5rem, env(safe-area-inset-top));
+	}
+
+	.exploracao__guia {
+		width: min(44%, 32rem, 86dvh);
+	}
+
+	.exploracao__foto {
+		inset: 3.75rem max(var(--recuo), env(safe-area-inset-right)) .5rem 49%;
+	}
+}
+
+@media (max-height: 540px) {
+	.exploracao__guia {
+		padding-block: .5rem max(.5rem, env(safe-area-inset-bottom));
+	}
+
+	.exploracao__guia p {
+		font-size: .9375rem;
+		line-height: 1.35;
+		margin-bottom: .5rem;
+	}
+
+	.exploracao__foto {
+		gap: .35rem;
+	}
+
+	.exploracao__foto a {
+		font-size: .85rem;
+	}
+}
+
+@media (max-height: 540px) and (orientation: portrait) {
+	.exploracao__sair {
+		left: var(--rv-gutter);
+		right: auto;
+	}
+
+	.exploracao__guia {
+		max-height: 58dvh;
+	}
+
+	.exploracao__guia h2 {
+		font-size: 1.55rem;
+	}
+
+	.exploracao__acoes {
+		margin-top: .35rem;
+	}
+}

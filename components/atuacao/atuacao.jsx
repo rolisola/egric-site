@@ -1,33 +1,43 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import { FaGraduationCap, FaMicroscope, FaMountain, FaShieldAlt } from 'react-icons/fa';
-import { GiBatWing } from 'react-icons/gi';
+import { FotoDeCampo } from '../diario-de-campo/foto-de-campo';
+import Link from 'next/link';
+import { LuArrowUpRight, LuGraduationCap, LuMicroscope, LuMountain, LuSprout } from 'react-icons/lu';
 import './atuacao.css';
 
 const FRENTES = [
 	{
 		id: 'pesquisa',
 		titulo: 'Pesquisa',
-		icone: FaMicroscope,
+		icone: LuMicroscope,
+		imagem: 'caderno',
+		link: '/espeleologia',
+		acao: 'O que é espeleologia?',
 		destaque: 'Estudar o que se esconde debaixo da terra',
 		texto:
-			'Investigamos as cavidades naturais: como se formam, que vida abrigam e como se relacionam com a paisagem ao redor. A pesquisa caminha junto com a universidade e com a rede de grupos de espeleologia do país.',
+			'Como a água abriu essa passagem? Que animais vivem aqui? Para responder, combinamos observações de campo, fotografias e mapas. Em Intervales, o grupo documentou desde grandes salões até uma gota na ponta de uma formação mineral.',
 		itens: ['Formação de cavernas', 'Biologia subterrânea', 'Reconhecimento de cavidades'],
 	},
 	{
 		id: 'exploracao',
 		titulo: 'Exploração',
-		icone: FaMountain,
+		icone: LuMountain,
+		imagem: 'pains',
+		link: '/#expedicoes',
+		acao: 'Conheça as expedições',
 		destaque: 'Chegar onde ninguém mapeou ainda',
 		texto:
-			'Prospecção de novas cavidades, técnicas verticais e espeleomergulho, sempre com planejamento e segurança. Em 2026, o Projeto Arapongas abriu uma nova frente de exploração para o grupo.',
+			'Em Pains, Minas Gerais, galerias secas se alternam com passagens submersas. Para mapear esse sistema, o EGRIC trabalha com equipes de topografia, técnicas verticais e espeleomergulho.',
 		itens: ['Prospecção', 'Técnicas verticais', 'Espeleomergulho', 'Projeto Arapongas'],
 	},
 	{
 		id: 'conservacao',
 		titulo: 'Conservação',
-		icone: FaShieldAlt,
+		icone: LuSprout,
+		imagem: 'gota',
+		link: '/cartilhas',
+		acao: 'Leia as cartilhas',
 		destaque: 'Proteger um patrimônio que não se refaz',
 		texto:
 			'Cavernas são ambientes frágeis e insubstituíveis. Defendemos o patrimônio espeleológico brasileiro, praticamos uma exploração responsável e nos posicionamos publicamente sempre que ele está em risco.',
@@ -36,10 +46,13 @@ const FRENTES = [
 	{
 		id: 'educacao',
 		titulo: 'Educação',
-		icone: FaGraduationCap,
+		icone: LuGraduationCap,
+		imagem: 'aula-de-topografia',
+		link: '/cursos',
+		acao: 'Conheça os cursos',
 		destaque: 'Abrir as cavernas para mais gente',
 		texto:
-			'O Curso de Introdução à Espeleologia é a porta de entrada para quem quer começar. Também produzimos exposições, cartilhas didáticas e conteúdo em vídeo para aproximar o público do mundo subterrâneo.',
+			'Na UNESP de Portas Abertas, apresentamos a espeleologia aos visitantes do campus. Quem quiser ir a campo pode começar pelo Curso de Introdução e, mais adiante, aprender a mapear cavernas.',
 		itens: ['Curso de introdução', 'Exposições', 'Cartilhas didáticas', 'Vídeos no YouTube'],
 	},
 ];
@@ -75,11 +88,6 @@ const Atuacao = () => {
 		<section className="rv-secao rv-atuacao" id="atuacao" aria-labelledby="rv-atuacao-titulo">
 			<div className="rv-wrap">
 				<h2 id="rv-atuacao-titulo">O que fazemos</h2>
-				<p className="rv-intro">
-					Quatro frentes que se completam: entender as cavernas, chegar até elas com segurança, protegê-las e
-					compartilhar o que aprendemos.
-				</p>
-
 				<div className="rv-atuacao__abas">
 					<div className="rv-atuacao__lista" role="tablist" aria-label="Frentes de atuação">
 						{FRENTES.map((item, indice) => {
@@ -88,11 +96,11 @@ const Atuacao = () => {
 							return (
 								<button
 									key={item.id}
-									ref={(elemento) => (abasRef.current[indice] = elemento)}
+									ref={(elemento) => { abasRef.current[indice] = elemento; }}
 									className="rv-atuacao__aba"
 									role="tab"
 									id={`rv-aba-${item.id}`}
-									aria-controls={`rv-painel-${item.id}`}
+									aria-controls="rv-painel-atuacao"
 									aria-selected={selecionada}
 									tabIndex={selecionada ? 0 : -1}
 									onClick={() => selecionar(indice)}
@@ -109,19 +117,20 @@ const Atuacao = () => {
 					<article
 						className="rv-atuacao__painel"
 						role="tabpanel"
-						id={`rv-painel-${frente.id}`}
+						id="rv-painel-atuacao"
 						aria-labelledby={`rv-aba-${frente.id}`}
 						tabIndex={0}
 						key={frente.id}
 					>
-						<h3>{frente.destaque}</h3>
-						<p>{frente.texto}</p>
-						<ul>
-							{frente.itens.map((texto) => (
-								<li key={texto}>{texto}</li>
-							))}
-						</ul>
-						<GiBatWing className="rv-atuacao__arte" aria-hidden="true" />
+						<FotoDeCampo cena={frente.imagem} />
+						<div>
+							<h3>{frente.destaque}</h3>
+							<p>{frente.texto}</p>
+							<ul>
+								{frente.itens.map((texto) => <li key={texto}>{texto}</li>)}
+							</ul>
+							<Link href={frente.link} className="rv-link">{frente.acao} <LuArrowUpRight aria-hidden="true" /></Link>
+						</div>
 					</article>
 				</div>
 			</div>

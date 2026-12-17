@@ -1,0 +1,62 @@
+.rv-acervo__cartao {
+	position: relative;
+	cursor: pointer;
+	transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+
+.rv-acervo__cartao:hover {
+	border-color: var(--rv-indigo);
+	box-shadow: 0 10px 28px rgb(2 24 39 / .08);
+	transform: translateY(-2px);
+}
+
+.rv-acervo__cartao:has(.rv-acervo__link:focus-visible) {
+	outline: 3px solid var(--rv-ciano);
+	outline-offset: 3px;
+}
+
+.rv-acervo__link {
+	color: inherit;
+	text-decoration: none;
+}
+
+.rv-acervo__link:focus-visible {
+	outline: none;
+}
+
+.rv-acervo__link::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.rv-acervo__imagem {
+	width: 100%;
+	height: 200px;
+	object-fit: cover;
+	border-radius: 10px;
+}
+
+.rv-acervo__indicador {
+	display: inline-flex;
+	align-items: center;
+	gap: .35rem;
+	margin-top: auto;
+	color: var(--rv-indigo-700);
+	font-weight: 700;
+}
+
+.rv-acervo__cartao:hover .rv-acervo__indicador {
+	text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rv-acervo__cartao {
+		transition: none;
+	}
+
+	.rv-acervo__cartao:hover {
+		transform: none;
+	}
+}
