@@ -361,3 +361,12 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+.rv-pagina__capa {
+	display: block;
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+	border-radius: 10px;
+	background: var(--rv-noite);
+}

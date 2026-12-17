@@ -42,6 +42,12 @@ const Arquivo = ({ pdf, titulo }) => {
 	);
 };
 
+// Capa da cartilha; se o arquivo não existir, mostra o template.
+const Capa = ({ src }) => {
+	const [atual, setAtual] = useState(src);
+	return <img className="rv-pagina__capa" src={atual} alt="" loading="lazy" onError={() => setAtual('/cartilhas/capas/template.webp')} />;
+};
+
 const Cartilhas = () => (
 	<div className="rv-pagina">
 		<PaginaCabecalho {...CARTILHAS.cabecalho} />
@@ -53,6 +59,7 @@ const Cartilhas = () => (
 						<span className="rv-pagina__numero" aria-hidden="true">
 							{String(indice + 1).padStart(2, '0')}
 						</span>
+						<Capa src={cartilha.capa} />
 						<h3>{cartilha.titulo}</h3>
 						<p>{cartilha.descricao}</p>
 						<Arquivo pdf={cartilha.pdf} titulo={cartilha.titulo} />
