@@ -51,7 +51,6 @@ export const SOBRE = {
 		diretoriaAtual: {
 			gestao: 'Diretoria atual (gestão 2026)',
 			eleicao: 'Eleita em novembro de 2025, com membros de diferentes cursos da UNESP Rio Claro.',
-			fonte: 'https://www.instagram.com/p/DTqpItZkbA9/',
 			membros: [
 				'Presidente: Matheus França (Geografia)',
 				'Vice-presidente: Giulio Dolder (Biologia)',

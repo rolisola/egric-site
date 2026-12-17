@@ -48,12 +48,6 @@ const AboutUs = () => (
 							<li key={membro}>{membro}</li>
 						))}
 					</ul>
-					<p className="rv-pagina__nota">
-						Fonte:{' '}
-						<a className="rv-link" href={SOBRE.historico.diretoriaAtual.fonte} target="_blank" rel="noopener noreferrer">
-							Instagram do EGRIC
-						</a>
-					</p>
 				</li>
 			</ul>
 		</PaginaSecao>
