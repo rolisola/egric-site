@@ -53,6 +53,20 @@ export const SOBRE = {
 	historico: {
 		titulo: 'Registros históricos (reuniões e diretorias)',
 		reunioesAntigas: 'Em registros de 2011 a 2016 no antigo blog do grupo, as reuniões semanais ocorriam às quintas-feiras, às 18h, na sala 1 do bloco didático G1 da UNESP Rio Claro, com convocação pela lista de e-mail (egric@googlegroups.com) e cartazes pelo campus.',
+		diretoriaAtual: {
+			gestao: 'Diretoria atual (gestão 2026)',
+			eleicao: 'Eleita em novembro de 2025, com membros de diferentes cursos da UNESP Rio Claro.',
+			fonte: 'https://www.instagram.com/p/DTqpItZkbA9/',
+			membros: [
+				'Presidente: Matheus França (Geografia)',
+				'Vice-presidente: Giulio Dolder (Biologia)',
+				'Secretária: Lais Roschi (Geologia)',
+				'Vice-secretária: Esther de Vasconcellos (Ecologia)',
+				'Tesoureiro: Kauan Ferraz (Geologia)',
+				'Vice-tesoureiro: João Pedro Neves (Geografia)',
+				'Diretores de Patrimônio: João Victor Bontempo (Biologia) e Daniel Hideki (Biologia)',
+			],
+		},
 		diretorias: [
 			{
 				gestao: 'Gestão 2016 (site oficial antigo)',

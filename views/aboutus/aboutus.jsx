@@ -46,6 +46,24 @@ const AboutUs = () => (
 					<Link className="rv-link" href="/acervo">Explorar o acervo histórico (2011–2015)</Link>
 				</p>
 			</div>
+			<ul className="rv-pagina__cartoes">
+				<li className="rv-pagina__cartao">
+					<h3>{SOBRE.historico.diretoriaAtual.gestao}</h3>
+					<p>{SOBRE.historico.diretoriaAtual.eleicao}</p>
+					<ul className="rv-pagina__lista">
+						{SOBRE.historico.diretoriaAtual.membros.map((membro) => (
+							<li key={membro}>{membro}</li>
+						))}
+					</ul>
+					<p className="rv-pagina__nota">
+						Fonte:{' '}
+						<a className="rv-link" href={SOBRE.historico.diretoriaAtual.fonte} target="_blank" rel="noopener noreferrer">
+							Instagram do EGRIC
+						</a>
+					</p>
+				</li>
+			</ul>
+			<h3>Gestões anteriores</h3>
 			<ul className="rv-pagina__cartoes rv-pagina__cartoes--dupla">
 				{SOBRE.historico.diretorias.map((dir) => (
 					<li key={dir.gestao} className="rv-pagina__cartao">
