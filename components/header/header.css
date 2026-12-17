@@ -32,11 +32,6 @@
 	justify-content: space-between;
 	gap: 1rem;
 	border-bottom: 1px solid #ffffff30;
-	transition: height .3s;
-}
-
-.header--compact .header-container {
-	height: min(68px, var(--header-height));
 }
 
 .header a {
@@ -53,15 +48,10 @@
 	display: block;
 	height: calc(var(--header-height) * .67);
 	width: auto;
-	transition: height .3s;
 }
 
 .header :focus-visible {
 	outline-color: var(--rv-amarelo);
-}
-
-.header--compact .logo img {
-	height: min(48px, calc(var(--header-height) * .67));
 }
 
 .navbar {

@@ -5,7 +5,6 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { LuArrowUpRight, LuMenu, LuX } from 'react-icons/lu';
-import useCompactOnScroll from '../../hooks/useCompactOnScroll';
 import './header.css';
 
 const paginas = [
@@ -23,7 +22,15 @@ const Header = () => {
 	const caminho = usePathname();
 	const [aberto, setAberto] = useState(false);
 	const alternador = useRef(null);
-	const { compact, scrolled } = useCompactOnScroll({ offset: 40, disabled: aberto });
+	const [rolou, setRolou] = useState(false);
+
+	// Tamanho fixo em todas as páginas; só o fundo muda ao sair do topo.
+	useEffect(() => {
+		const aoRolar = () => setRolou(window.scrollY > 0);
+		aoRolar();
+		window.addEventListener('scroll', aoRolar, { passive: true });
+		return () => window.removeEventListener('scroll', aoRolar);
+	}, []);
 
 	useEffect(() => {
 		if (!aberto) return;
@@ -52,7 +59,7 @@ const Header = () => {
 
 	return (
 		<header
-			className={['header', compact && 'header--compact', scrolled && 'header--scrolled', aberto && 'header--menu-open'].filter(Boolean).join(' ')}
+			className={['header', rolou && 'header--scrolled', aberto && 'header--menu-open'].filter(Boolean).join(' ')}
 			onKeyDown={aoTeclar}
 			onBlur={(evento) => {
 				if (!evento.currentTarget.contains(evento.relatedTarget)) fechar();

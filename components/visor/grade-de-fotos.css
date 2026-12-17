@@ -7,6 +7,7 @@
 
 .rv-galeria__item {
 	position: relative;
+	container-type: inline-size;
 	cursor: zoom-in;
 	overflow: hidden;
 	border-radius: 14px;
@@ -45,15 +46,17 @@
 .rv-galeria__legenda {
 	position: absolute;
 	inset: auto 0 0;
-	padding: 4rem 1.15rem 1.15rem;
-	background: linear-gradient(transparent, #021827bc 55%, #021827f7);
+	padding: 2.5rem 1rem 1rem;
+	background: linear-gradient(transparent, #021827bc 45%, #021827f7);
 	display: grid;
 	gap: .25rem;
 	text-align: left;
+	overflow-wrap: anywhere;
 }
 
+/* Tamanho pela largura do card (cqi), não pela janela: cards pequenos não estouram. */
 .rv-galeria__legenda b {
-	font: 700 clamp(1.24rem, 1.75vw, 1.6rem)/1.1 var(--rv-serif);
+	font: 700 clamp(.98rem, 6.5cqi, 1.45rem)/1.15 var(--rv-serif);
 	text-wrap: balance;
 }
 
