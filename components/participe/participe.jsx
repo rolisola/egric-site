@@ -8,7 +8,7 @@ const PASSOS = [
 	{
 		titulo: 'Venha a uma reunião',
 		texto:
-			'Os encontros são quinzenais, em alguma sala do IB (Instituto de Biociências) da UNESP, campus Rio Claro. A sala não é fixa: a pauta e o local são divulgados com antecedência, e os membros podem sugerir novos assuntos.',
+			'Os encontros são quinzenais, em alguma sala do bloco didático do IB (Instituto de Biociências) da UNESP, campus Rio Claro. A sala não é fixa: a pauta e o local são divulgados com antecedência, e os membros podem sugerir novos assuntos.',
 	},
 	{
 		titulo: 'Conheça o grupo',

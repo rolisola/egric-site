@@ -46,7 +46,7 @@ export const SOBRE = {
 	encontros: {
 		titulo: 'Onde nos encontrar',
 		paragrafos: [
-			'Reunimo-nos na UNESP, campus Rio Claro, em alguma sala do IB (Instituto de Biociências). A sala não é fixa, então confira a divulgação antes de cada encontro. As reuniões são abertas a qualquer interessado e acontecem quinzenalmente.',
+			'Reunimo-nos na UNESP, campus Rio Claro, em alguma sala do bloco didático do IB (Instituto de Biociências). A sala não é fixa, então confira a divulgação antes de cada encontro. As reuniões são abertas a qualquer interessado e acontecem quinzenalmente.',
 			'Após conhecer o grupo e se adaptar às atividades, quem desejar se associar pode preencher a ficha de inscrição com a tesouraria.',
 		],
 	},
