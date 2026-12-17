@@ -13,13 +13,6 @@ const AboutUs = () => (
 			<FotoDeCampo cena="santana-1981" legenda="Caverna Santana · 1981" />
 			<div className="rv-pagina__texto">
 				<PaginaTexto paragrafos={SOBRE.historia.paragrafos} />
-				<p className="rv-pagina__nota">
-					{SOBRE.historia.fonteExterna.texto}{' '}
-					<a className="rv-link" href={SOBRE.historia.fonteExterna.url} target="_blank" rel="noopener noreferrer">
-						{SOBRE.historia.fonteExterna.rotulo}
-					</a>
-					.
-				</p>
 			</div>
 		</PaginaSecao>
 

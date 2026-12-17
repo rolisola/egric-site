@@ -21,11 +21,6 @@ export const SOBRE = {
 			'Em 2014, o grupo celebrou 35 anos de atuação com palestras e saídas técnicas na XI SemEAr — visitando a Toca do Paredão e a Gruta do Fazendão, em Itirapina — e com oficina de topografia de cavernas na 44ª SEGESP.',
 			'Em 2019, celebramos quatro décadas de atividade com a 1ª Jornada de Espeleologia. Naquele ano, também estivemos no 35º Congresso Brasileiro de Espeleologia, em Bonito, MS.',
 		],
-		fonteExterna: {
-			texto: 'O marco de 40 anos de exploração subterrânea e os dados institucionais da gestão de 2020 também foram registrados em perfil publicado pelo portal Beautiful Brazil.',
-			rotulo: 'Beautiful Brazil — EGRIC (acesso em jun/2020)',
-			url: 'https://beautifulbrazil.blog.br/egric-espeleo-grupo-rio-claro/',
-		},
 	},
 	objetivos: {
 		titulo: 'Para que existimos',
