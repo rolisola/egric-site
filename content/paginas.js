@@ -46,7 +46,7 @@ export const SOBRE = {
 	encontros: {
 		titulo: 'Onde nos encontrar',
 		paragrafos: [
-			'Reunimo-nos na UNESP, campus Rio Claro, sala 6 do Bloco GII (IGCE), na Av. 24 A, nº 1515, Bela Vista. As reuniões são abertas a qualquer interessado e acontecem às quartas-feiras, às 18h.',
+			'Reunimo-nos na UNESP, campus Rio Claro, em alguma sala do IB (Instituto de Biociências). A sala não é fixa, então confira a divulgação antes de cada encontro. As reuniões são abertas a qualquer interessado e acontecem quinzenalmente.',
 			'Após conhecer o grupo e se adaptar às atividades, quem desejar se associar pode preencher a ficha de inscrição com a tesouraria.',
 		],
 	},

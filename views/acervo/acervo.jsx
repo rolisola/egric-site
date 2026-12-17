@@ -97,7 +97,7 @@ const Acervo = () => {
 			<section className="rv-secao rv-pagina__secao rv-pagina__secao--clara">
 				<PaginaChamada
 					titulo="Quer conhecer as atividades atuais?"
-					texto="Confira as fotos recentes do grupo na galeria ou participe de uma reunião aberta às quartas-feiras."
+					texto="Confira as fotos recentes do grupo na galeria ou participe de uma reunião aberta, a cada quinzena."
 					rotulo="Ver galeria atual"
 					to="/galeria"
 				/>

@@ -17,7 +17,7 @@ const QuemSomos = () => (
 				</p>
 				<details>
 					<summary>Quem pode participar? <LuChevronDown aria-hidden="true" /></summary>
-					<p>Qualquer pessoa, mesmo sem experiência. Nossas <a href="#participe">reuniões abertas</a> acontecem às quartas-feiras, às 18h, na UNESP de Rio Claro.</p>
+					<p>Qualquer pessoa, mesmo sem experiência. Nossas <a href="#participe">reuniões abertas</a> acontecem a cada quinzena, na UNESP de Rio Claro.</p>
 				</details>
 				<details>
 					<summary>Com quem trabalhamos? <LuChevronDown aria-hidden="true" /></summary>
