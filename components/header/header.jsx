@@ -42,11 +42,12 @@ const Header = () => {
 
 	const fechar = () => setAberto(false);
 
-	// Na própria página, o clique só volta ao topo; em outra página segue o link normal.
+	// Na própria página, o clique só volta ao topo e limpa a âncora; em outra página segue o link normal.
 	const irPara = (url, evento) => {
 		fechar();
 		if (caminho !== url) return;
 		evento.preventDefault();
+		if (window.location.hash) window.history.replaceState(null, '', url);
 		window.scrollTo({ top: 0, behavior: 'smooth' });
 	};
 
