@@ -1,0 +1,44 @@
+.rv-home :is(h1, h2, h3) {
+	font-family: var(--rv-serif);
+	line-height: 1.1;
+	margin: 0;
+	text-wrap: balance;
+}
+
+.rv-home h2 {
+	font-size: var(--rv-t-secao);
+	letter-spacing: -.032em;
+	color: var(--rv-indigo-900);
+}
+
+.rv-home h3 {
+	font-size: 1.55rem;
+	font-weight: 700;
+	color: var(--rv-indigo-900);
+}
+
+.rv-home p {
+	margin: 0 0 1em;
+	text-wrap: pretty;
+}
+
+.rv-home h2 + .rv-intro {
+	margin-block: 1rem 0;
+}
+
+.rv-contato {
+	background: var(--rv-nevoa);
+}
+
+.rv-contato__grade {
+	display: grid;
+	grid-template-columns: 5fr 6fr;
+	gap: clamp(2rem, 6vw, 5rem);
+	align-items: start;
+}
+
+@media (max-width: 940px) {
+	.rv-contato__grade {
+		grid-template-columns: 1fr;
+	}
+}

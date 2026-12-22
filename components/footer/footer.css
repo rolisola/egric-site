@@ -1,0 +1,149 @@
+.rodape {
+	background: var(--rv-noite) url('/imagens/curvas.svg') no-repeat left -140px bottom -240px / 560px;
+	color: #d5e7ed;
+	line-height: 1.5;
+}
+
+.rodape::before {
+	content: '';
+	display: block;
+	height: 4px;
+	background: var(--rv-faixa);
+}
+
+.rodape__grade {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1.3fr auto;
+	gap: 2rem;
+	padding-block: 4rem;
+}
+
+.rodape h2 {
+	font: 700 1.4rem var(--rv-serif);
+	color: #fff;
+	margin: 0 0 .5rem;
+}
+
+.rodape a {
+	display: inline-flex;
+	align-items: center;
+	min-width: 44px;
+	min-height: 44px;
+	gap: .65rem;
+	transition: color .2s;
+}
+
+.rodape a:hover {
+	color: var(--rv-amarelo);
+}
+
+.rodape__contato, .rodape__grade nav {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: .125rem;
+}
+
+.rodape__grade h2 {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+}
+
+.rodape__contato svg {
+	color: var(--rv-ciano);
+}
+
+.rodape__redes, .rodape__creditos, .rodape__dev, .rodape__legal {
+	display: flex;
+	gap: .85rem;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.rodape__grade img {
+	height: auto;
+}
+
+.rodape__redes {
+	margin-top: .8rem;
+	gap: .25rem;
+	font-size: 1.3rem;
+}
+
+.rodape__redes a, .rodape__dev a[aria-label] {
+	justify-content: center;
+}
+
+.rodape__topo {
+	justify-content: center;
+	border-radius: 50%;
+	width: 48px;
+	height: 48px;
+	border: 1px solid #ffffff55;
+	font-size: 1.4rem;
+}
+
+.rodape__creditos {
+	padding-block: 1.6rem;
+	border-top: 1px solid #ffffff36;
+	justify-content: space-between;
+	font-size: .92rem;
+}
+
+.rodape__legal {
+	margin-top: .4rem;
+	gap: .25rem 1.5rem;
+	color: var(--rv-ciano);
+	font-weight: 700;
+}
+
+.rodape__dev {
+	gap: .4rem;
+}
+
+.rodape__dev a[aria-label] {
+	font-size: 1.1rem;
+}
+
+@media (max-width: 920px) {
+	.rodape__grade {
+		grid-template-columns: 1fr auto;
+	}
+	.rodape__topo {
+		grid-area: 1 / 2;
+		justify-self: end;
+	}
+}
+
+@media (max-width: 570px) {
+	.rodape__grade {
+		grid-template-columns: minmax(0, 1fr) auto;
+		gap: 1.5rem 1rem;
+	}
+
+	.rodape__contato a {
+		max-width: 100%;
+		overflow-wrap: anywhere;
+	}
+
+	.rodape__dev {
+		font-size: .85rem;
+		gap: 0 .35rem;
+	}
+
+	.rodape__legal {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.rodape__grade nav, .rodape__contato {
+		grid-column: span 2;
+	}
+}
+
+@media (max-width: 359px) {
+	.rodape__dev span {
+		flex-basis: 100%;
+	}
+}

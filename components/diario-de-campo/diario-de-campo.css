@@ -1,0 +1,63 @@
+.rv-diario {
+	background: var(--rv-nevoa);
+}
+
+.rv-diario__cabecalho, .rv-diario__filtros {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: .8rem;
+	flex-wrap: wrap;
+	margin-bottom: 2rem;
+}
+
+.rv-diario__cabecalho h2 {
+	margin: 0;
+}
+
+.rv-diario__filtros {
+	gap: .5rem;
+	justify-content: flex-start;
+}
+
+.rv-diario__filtros span {
+	margin-left: auto;
+	font-size: .93rem;
+	color: var(--rv-grafite-2);
+}
+
+@media (min-width: 881px) {
+	.rv-galeria:not(.rv-galeria--completa) .rv-galeria__item:first-child {
+		grid-row: span 2;
+	}
+
+	.rv-galeria:not(.rv-galeria--completa) .rv-galeria__item:is(:nth-child(4), :nth-child(5)) {
+		grid-column: span 2;
+	}
+}
+
+.rv-galeria img[data-cena="arapongas"],
+.rv-galeria img[data-cena="sala-intervales"] {
+	object-position: center 84%;
+}
+
+.rv-galeria img[data-cena="portal-petar"] {
+	object-position: center 73%;
+}
+
+.rv-diario .rv-botao {
+	display: flex;
+	margin: 2rem auto 0;
+}
+
+@media (min-width: 120em) {
+	.rv-pagina .rv-diario {
+		--rv-conteudo: clamp(76.25rem, 80vw - 20rem, 112rem);
+	}
+}
+
+@media (max-width: 620px) {
+	.rv-diario__filtros .rv-chip {
+		padding-inline: .85rem;
+	}
+}

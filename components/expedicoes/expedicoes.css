@@ -1,0 +1,171 @@
+.rv-expedicoes {
+	background: var(--rv-papel);
+}
+
+.rv-expedicoes__cabecalho {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: flex-end;
+	gap: 1.5rem;
+}
+
+.rv-expedicoes__filtros {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.rv-expedicoes__linha {
+	position: relative;
+	margin-top: 3rem;
+}
+
+.rv-expedicoes__lista {
+	list-style: none;
+	margin: 0;
+	padding: 22px 0 1.2rem;
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: max(285px, 33.333%);
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: thin;
+	scrollbar-color: var(--rv-indigo) transparent;
+	overscroll-behavior-x: contain;
+}
+
+.rv-expedicoes__lista li {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	scroll-snap-align: start;
+	padding: 2.1rem 2rem 0.5rem 0;
+	border-top: 2px dashed var(--rv-indigo);
+}
+
+.rv-expedicoes__no {
+	position: absolute;
+	top: -11px;
+	left: 0;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: var(--rv-papel);
+	border: 3px solid var(--rv-indigo);
+}
+
+.rv-expedicoes__no::after {
+	content: '';
+	position: absolute;
+	inset: 3px;
+	border-radius: 50%;
+	background: var(--rv-ciano);
+}
+
+.rv-expedicoes__lista time {
+	display: block;
+	font: 700 italic 1.15rem/1.2 var(--rv-serif);
+	color: var(--rv-indigo);
+}
+
+.rv-expedicoes__lista h3 {
+	margin: 0.35rem 0 0.6rem;
+	font-size: 1.35rem;
+}
+
+.rv-expedicoes__local {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin: 0 0 0.7rem;
+	font-size: 0.9rem;
+	font-weight: 700;
+	color: var(--rv-grafite-2);
+}
+
+.rv-expedicoes__local svg {
+	width: 16px;
+	height: 16px;
+	color: var(--rv-indigo);
+}
+
+.rv-expedicoes__lista .rv-foto, .rv-expedicoes__post {
+	margin-top: auto;
+	aspect-ratio: 1.85;
+}
+
+.rv-expedicoes__post {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	justify-content: flex-end;
+	padding: 1rem;
+	border-radius: 16px;
+	background: linear-gradient(transparent, #021727f5), var(--capa) center / cover;
+	color: #fff;
+	font-size: 1rem;
+}
+
+.rv-expedicoes__post span {
+	font-weight: 700;
+}
+
+.rv-expedicoes__post svg {
+	vertical-align: middle;
+}
+
+.rv-expedicoes__post:hover span {
+	text-decoration: underline;
+}
+
+.rv-expedicoes__post small {
+	color: #d6e8ec;
+}
+
+.rv-expedicoes__lista .rv-foto img {
+	object-position: center 65%;
+}
+
+.rv-expedicoes__lista p:not(.rv-expedicoes__local) {
+	padding-bottom: 1rem;
+	margin: 0;
+	font-size: 1rem;
+}
+
+.rv-expedicoes__navegacao {
+	display: flex;
+	gap: 0.5rem;
+	align-items: center;
+	margin-top: 1rem;
+}
+
+.rv-expedicoes__navegacao .rv-expedicoes__contagem {
+	margin: 0 0 0 auto;
+	font-size: 0.95rem;
+	color: var(--rv-grafite-2);
+}
+
+@media (max-width: 760px) {
+	.rv-expedicoes__lista {
+		display: block;
+		scroll-snap-type: none;
+		overflow: visible;
+		padding: 0 0 0 6px;
+	}
+
+	.rv-expedicoes__lista li {
+		border-top: 0;
+		border-left: 2px dashed var(--rv-indigo);
+		padding: 0 0 2.2rem 1.8rem;
+	}
+
+	.rv-expedicoes__no {
+		top: 0;
+		left: -11px;
+	}
+
+	.rv-expedicoes__navegacao .rv-redondo {
+		display: none;
+	}
+}

@@ -1,0 +1,76 @@
+:root {
+	--egric-white: #fff;
+	--egric-blue: #0098da;
+	--egric-blue-pale: #dceefa;
+	--egric-charcoal-rgb: 32, 30, 30;
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	font-family: var(--rv-sans);
+	background: var(--rv-noite);
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+	text-underline-offset: 0.2em;
+}
+
+button {
+	border: 0;
+	padding: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 3px solid var(--rv-azul);
+	outline-offset: 4px;
+}
+
+::selection {
+	color: var(--rv-noite);
+	background: var(--rv-amarelo);
+}
+
+html:has(dialog[open]) {
+	overflow: hidden;
+}
+
+.pular-menu {
+	position: fixed;
+	top: -100px;
+	left: 1rem;
+	padding: 1rem;
+	background: white;
+	color: var(--rv-noite);
+	z-index: 101;
+}
+
+.pular-menu:focus {
+	top: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

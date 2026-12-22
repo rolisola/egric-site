@@ -1,0 +1,134 @@
+[id] {
+	scroll-margin-top: calc(var(--header-height) + 1.5rem);
+}
+
+.rv-wrap {
+	width: min(100% - 2 * var(--rv-gutter), var(--rv-conteudo));
+	margin-inline: auto;
+}
+
+.rv-secao {
+	padding-block: clamp(3.75rem, 7vw, 7rem);
+}
+
+.rv-intro {
+	max-width: 58ch;
+	font-size: var(--rv-t-md);
+	line-height: 1.48;
+	color: var(--rv-grafite-2);
+}
+
+.rv-botao {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: .65rem;
+	min-height: 48px;
+	padding: .8rem 1.5rem;
+	border: 1px solid transparent;
+	border-radius: 100px;
+	font: 700 1rem/1.25 var(--rv-sans);
+	transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+
+.rv-botao svg {
+	width: 1.18em;
+	height: 1.18em;
+	flex: none;
+}
+
+.rv-botao--claro {
+	background: var(--rv-amarelo);
+	color: var(--rv-noite);
+}
+
+.rv-botao--claro:hover {
+	background: #ffdc87;
+	transform: translateY(-2px);
+}
+
+.rv-botao--fantasma {
+	border-color: #ffffff85;
+	background: #031d303d;
+	color: white;
+	backdrop-filter: blur(5px);
+}
+
+.rv-botao--fantasma:hover {
+	border-color: white;
+	background: #ffffff20;
+}
+
+.rv-botao--contorno {
+	border-color: var(--rv-indigo);
+	color: var(--rv-indigo-900);
+}
+
+.rv-botao--contorno:hover {
+	background: var(--rv-indigo-900);
+	color: #fff;
+}
+
+.rv-botao:active {
+	transform: scale(.97);
+}
+
+.rv-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	gap: .6rem;
+	color: var(--rv-indigo-700);
+	font-weight: 700;
+}
+
+.rv-link:hover {
+	text-decoration: underline;
+}
+
+.rv-redondo {
+	width: max(44px, 2.875rem);
+	height: max(44px, 2.875rem);
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+	border: 1px solid var(--rv-indigo);
+	background: transparent;
+	color: var(--rv-indigo-900);
+	transition: background-color .2s;
+}
+
+.rv-redondo:hover {
+	background: var(--rv-ciano-50);
+}
+
+.rv-redondo:disabled {
+	opacity: .35;
+	cursor: default;
+}
+
+.rv-redondo svg {
+	width: 1.3125rem;
+	height: 1.3125rem;
+}
+
+.rv-chip {
+	min-height: 44px;
+	padding: 0.55rem 1.05rem;
+	border-radius: 999px;
+	border: 1.5px solid var(--rv-indigo);
+	background: transparent;
+	color: var(--rv-indigo-900);
+	font: 700 0.95rem/1.2 var(--rv-sans);
+	cursor: pointer;
+	transition: background-color 0.2s, color 0.2s;
+}
+
+.rv-chip:hover {
+	background: rgba(104, 104, 176, 0.1);
+}
+
+.rv-chip[aria-pressed='true'] {
+	background: var(--rv-indigo-900);
+	color: #fff;
+}

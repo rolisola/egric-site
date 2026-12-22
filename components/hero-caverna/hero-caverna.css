@@ -1,0 +1,360 @@
+.rv-hero {
+	/* A arte tem proporção 2:1. Reserve sua altura também em monitores grandes. */
+	min-height: min(100svh, max(1100px, 50vw));
+	position: relative;
+	isolation: isolate;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: calc(var(--header-height) + 4rem) 0 10rem;
+	background: var(--rv-noite);
+	color: white;
+}
+
+.rv-hero__paisagem {
+	object-fit: cover;
+	object-position: 68% center;
+	z-index: -3;
+}
+
+.rv-hero::before, .rv-hero::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.rv-hero::before {
+	z-index: -2;
+	background:
+		linear-gradient(to bottom, rgb(1 18 33 / .85), transparent 25%, transparent 72%, rgb(1 19 34 / .9)),
+		linear-gradient(90deg, #021c3066, transparent 72%);
+}
+
+.rv-hero::after {
+	z-index: -1;
+	background: url('/imagens/curvas.svg') left bottom / clamp(480px, 48vw, 920px) auto no-repeat;
+	mask-image: radial-gradient(ellipse 44% 28% at 0 100%, black, transparent);
+	opacity: .22;
+}
+
+.rv-hero__conteudo, .rv-hero__base {
+	width: min(100% - 2 * var(--rv-gutter), var(--rv-largura));
+	margin-inline: auto;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+	.rv-hero__luz {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		pointer-events: none;
+		opacity: 0;
+		background: radial-gradient(circle at var(--facho-x, 70%) var(--facho-y, 50%), #fff5c52b, #e5faff0c 8rem, transparent 18rem);
+		mix-blend-mode: screen;
+		transition: opacity .4s;
+	}
+
+	.rv-hero:hover .rv-hero__luz {
+		opacity: 1;
+	}
+}
+
+.rv-hero__grupo {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	font-size: clamp(.8rem, 1.05vw, 1rem);
+	font-weight: 700;
+	letter-spacing: .18em;
+	line-height: 1.2;
+	text-transform: uppercase;
+	color: var(--rv-amarelo);
+	margin-bottom: 1.45rem;
+}
+
+.rv-hero h1 {
+	font-size: clamp(4rem, 6.65vw, 7rem);
+	letter-spacing: -.03em;
+	line-height: .98;
+	text-wrap: initial;
+}
+
+.rv-hero .rv-hero__lead {
+	font-size: clamp(1.12rem, 1.5vw, 1.5rem);
+	color: #e1eff4;
+	line-height: 1.5;
+	max-width: 41ch;
+	margin: 1.65rem 0 2.2rem;
+}
+
+.rv-hero__acoes {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.rv-hero__acoes .rv-botao {
+	font-size: clamp(1rem, 1.2vw, 1.17rem);
+	padding: .95rem 1.5rem;
+	gap: .85rem;
+}
+
+.rv-hero__acoes button svg {
+	transform: rotate(35deg);
+}
+
+.rv-hero__acoes a svg {
+	transition: transform .2s;
+}
+
+.rv-hero__acoes a:hover svg {
+	transform: translateX(4px);
+}
+
+.rv-hero__base {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	position: absolute;
+	inset: auto 0 clamp(1.75rem, 4.5vh, 4rem);
+	font-size: .98rem;
+	color: #f0f8fa;
+}
+
+.rv-hero__base :is(a,button) {
+	display: inline-flex;
+	align-items: center;
+	gap: .75rem;
+	min-height: 44px;
+	transition: color .2s;
+}
+
+.rv-hero__base :is(a,button):hover, .rv-hero__base [aria-pressed=true] {
+	color: var(--rv-amarelo);
+}
+
+.rv-hero__base svg {
+	width: 1.5rem;
+	height: 1.5rem;
+	stroke-width: 1.6;
+}
+
+.rv-som__interruptor {
+	width: 40px;
+	height: 23px;
+	padding: 3px;
+	border-radius: 30px;
+	background: #021c3070;
+	border: 1px solid #ffffff99;
+}
+
+.rv-som__interruptor::after {
+	content: '';
+	display: block;
+	background: currentColor;
+	height: 15px;
+	width: 15px;
+	border-radius: 50%;
+	transition: transform .2s;
+}
+
+[aria-pressed=true] .rv-som__interruptor::after {
+	transform: translateX(17px);
+}
+
+@media (max-width: 1000px) {
+	.rv-hero::before {
+		background: linear-gradient(180deg, #02192cf2, transparent 22%, transparent 73%, #02192ce6),
+			linear-gradient(90deg, #02192cd9, #02192c87 56%, transparent 82%);
+	}
+
+	.rv-hero__paisagem {
+		object-position: 75% center;
+	}
+
+	.rv-hero h1 {
+		font-size: 7.4vw;
+	}
+
+	.rv-hero .rv-hero__lead {
+		max-width: 49vw;
+	}
+}
+
+@media (max-width: 730px) and (orientation: portrait) {
+	.rv-hero {
+		justify-content: flex-start;
+		padding: calc(var(--header-height) + clamp(2rem, 5svh, 4.5rem)) 0 clamp(20rem, 42svh, 32rem);
+	}
+
+	.rv-hero .rv-hero__paisagem {
+		inset: auto 0 0 !important;
+		height: clamp(25rem, 57svh, 42rem) !important;
+		object-position: 78% center;
+		mask-image: linear-gradient(to bottom, transparent, black 36%);
+	}
+
+	.rv-hero::before {
+		background: linear-gradient(to top, #02192cf0, transparent 16%),
+			linear-gradient(110deg, #031d3066, transparent 70%);
+	}
+
+	.rv-hero::after {
+		mask-image: linear-gradient(to bottom, black, transparent 45%);
+		background-position: left top;
+		opacity: .1;
+	}
+
+	.rv-hero__grupo {
+		font-size: .72rem;
+		letter-spacing: .16em;
+		gap: .6rem;
+		margin-bottom: 1rem;
+	}
+
+	.rv-hero__grupo svg {
+		width: 27px;
+		height: 27px;
+	}
+
+	.rv-hero h1 {
+		font-size: clamp(2.3rem, 11.5vw, 4.45rem);
+	}
+
+	.rv-hero .rv-hero__lead {
+		font-size: clamp(1rem, 4.1vw, 1.2rem);
+		max-width: 40ch;
+		margin: 1.1rem 0 1.4rem;
+	}
+
+	.rv-hero__acoes {
+		gap: .55rem;
+	}
+
+	.rv-hero__acoes .rv-botao {
+		font-size: clamp(.8rem, 3.6vw, 1rem);
+		padding: .78rem clamp(.55rem, 2.75vw, 1.3rem);
+		gap: .4rem;
+	}
+
+	.rv-hero__base {
+		inset-block-end: 1rem;
+		font-size: .84rem;
+	}
+
+	.rv-hero__base :is(a, button) {
+		gap: .45rem;
+	}
+
+	.rv-hero__base svg {
+		width: 1.15rem;
+	}
+}
+
+@media (min-aspect-ratio: 2/1) {
+	.rv-hero__paisagem {
+		object-position: center 58%;
+	}
+}
+
+@media (min-width: 3200px) and (min-height: 1100px) {
+	.rv-hero h1 {
+		font-size: clamp(7rem, 4.4vw, 9rem);
+	}
+
+	.rv-hero .rv-hero__lead {
+		font-size: clamp(1.5rem, .95vw, 1.8rem);
+	}
+
+	.rv-hero__acoes .rv-botao {
+		font-size: 1.3rem;
+	}
+}
+
+@media (max-height: 700px) and (orientation: landscape) {
+	.rv-hero {
+		padding: calc(var(--header-height) + 4svh) 0 calc(44px + 8svh);
+	}
+
+	.rv-hero h1 {
+		font-size: min(7vw, 12svh);
+	}
+
+	.rv-hero .rv-hero__lead {
+		font-size: clamp(1rem, 3.1svh, 1.3rem);
+		margin-block: 3svh 4svh;
+	}
+
+	.rv-hero__base {
+		inset-block-end: 3svh;
+	}
+}
+
+@media (max-height: 520px) and (orientation: landscape) {
+	.rv-hero {
+		padding: calc(var(--header-height) + 2svh) 0 calc(44px + 3svh);
+	}
+
+	.rv-hero::before {
+		background: linear-gradient(180deg, #011221da, transparent 30%, transparent 70%, #011221e6),
+			linear-gradient(90deg, #02192cd9, #02192c99 50%, transparent 80%);
+	}
+
+	.rv-hero__grupo {
+		font-size: clamp(.7rem, 2.8svh, .85rem);
+		letter-spacing: .12em;
+		gap: .5rem;
+		margin-bottom: 1.5svh;
+	}
+
+	.rv-hero__grupo svg {
+		width: 6svh;
+		height: 6svh;
+	}
+
+	.rv-hero h1 {
+		font-size: min(7vw, 10svh);
+	}
+
+	.rv-hero .rv-hero__lead {
+		font-size: clamp(.875rem, 4svh, 1.125rem);
+		line-height: 1.3;
+		margin-block: 2svh 3svh;
+		max-width: min(44ch, 68vw);
+	}
+
+	.rv-hero__acoes {
+		gap: .6rem;
+	}
+
+	.rv-hero__acoes .rv-botao {
+		min-height: 44px;
+		font-size: clamp(.875rem, 3.8svh, 1rem);
+		padding: .5rem clamp(.7rem, 2.5vw, 1.25rem);
+		gap: .45rem;
+	}
+
+	.rv-hero__base {
+		inset-block-end: 1svh;
+		font-size: .85rem;
+	}
+
+	.rv-hero__base :is(a, button) {
+		gap: .5rem;
+	}
+
+	.rv-hero__base svg {
+		width: 1.15rem;
+	}
+}
+
+@media (max-width: 370px) {
+	.rv-hero__acoes .rv-botao {
+		padding-inline: .42rem;
+	}
+
+	.rv-hero__acoes a svg, .rv-hero__base button svg {
+		display: none;
+	}
+}

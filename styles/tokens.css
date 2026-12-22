@@ -1,0 +1,35 @@
+:root {
+	/* A escala cresce do Full HD ao 4K e respeita a fonte padrão do navegador. */
+	font-size: clamp(100%, 75% + 100vw / 480, 125%);
+	--rv-noite: #031d30;
+	--rv-noite-2: #082f43;
+	--rv-indigo: #007da1;
+	--rv-indigo-700: #006787;
+	--rv-indigo-900: #073248;
+	--rv-ciano: #74d9ef;
+	--rv-ciano-50: #e1f3f6;
+	--rv-grafite: #193543;
+	--rv-grafite-2: #46616d;
+	--rv-nevoa: #eaf3f5;
+	--rv-papel: #fafbf7;
+	--rv-linha: #c6dbdf;
+	--rv-verde: #157047;
+	--rv-amarelo: #ffcb58;
+	--rv-azul: #0098da;
+	--rv-faixa: linear-gradient(90deg, var(--rv-verde) 0 33.4%, var(--rv-amarelo) 33.4% 66.7%, var(--rv-azul) 66.7%);
+	--rv-serif: 'Zilla Slab', Rockwell, Georgia, serif;
+	--rv-sans: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif;
+	--rv-t-md: clamp(1.15rem, 1rem + .5vw, 1.4rem);
+	--rv-t-hero: clamp(2.65rem, 6vw, 6.25rem);
+	--rv-t-secao: clamp(2.25rem, 3.8vw, 3.8rem);
+	--rv-gutter: clamp(1.25rem, 6.5vw, 8rem);
+	--rv-largura: 90rem;
+	--rv-conteudo: 76.25rem;
+}
+
+.rv-home,
+.rv-pagina {
+	font: 1.0625rem/1.6 var(--rv-sans);
+	color: var(--rv-grafite);
+	background: var(--rv-papel);
+}
